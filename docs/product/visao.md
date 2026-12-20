@@ -1,6 +1,6 @@
 # Documento de Visão
 
-- Versão: 0.2
+- Versão: 1.0
 - Data: 2026-12-20
 - Ponto de partida: [briefing](briefing.md) e [descrição inicial do app](descricao-inicial.md)
 - Nome do produto: "Finanx" é um nome genérico, usado por enquanto
@@ -109,3 +109,4 @@ Fontes: comparativos de [Canaltech](https://canaltech.com.br/apps/organizze-ou-m
 | --- | --- | --- |
 | 2026-12-20 | 0.1 | Criação do documento, para aprovação do responsável pelo produto |
 | 2026-12-20 | 0.2 | Escopo do MVP ajustado às definições da descrição inicial (itens 4, 4.4 e 6 a 16) |
+| 2026-12-20 | 1.0 | Aprovado pelo responsável pelo produto |
