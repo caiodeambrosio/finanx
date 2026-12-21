@@ -56,5 +56,5 @@ Funcionalidade: Editar um lançamento
 ## Observações
 
 - A categoria de um gasto só pode mudar entre Gastos Fixos, Gastos Variáveis e Gastos Avulsos. Para transformar um gasto em aporte, ou o contrário, o usuário exclui o lançamento e registra outro. Decidido na validação de 2026-12-20.
-- A categoria Reserva Financeira não tem tela de detalhe (descrição inicial, item 13). A fase 3 define onde o usuário encontra os aportes e as atualizações do montante para editá-los.
+- A categoria Reserva Financeira não tem tela de detalhe (descrição inicial, item 13). Os aportes e as atualizações do montante aparecem numa lista no próprio painel do mês, e o usuário os edita a partir dela (US-021). Decidido na validação de 2026-12-21.
 - O RN-19 também vale aqui: uma atualização do montante não aceita um valor negativo.

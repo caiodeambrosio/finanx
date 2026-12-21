@@ -34,7 +34,7 @@ Cada termo tem um único significado, usado igual nos documentos, nas conversas 
 | Previsão da reserva | Mês em que o montante alcança a meta da reserva, se o aporte do mês selecionado se repetir (RN-23). | | `reserveGoalForecast` |
 | Primeiro mês | Mês em que a conta foi criada. Nada é registrado antes dele (RN-04). | | `firstMonth` |
 | Recomendado | Valor que o método indica para uma categoria em um mês: o salário do mês × o percentual da categoria (RN-07). | Ideal, meta | `recommendedAmount` |
-| Replicar | Copiar os gastos recorrentes de um mês para um mês futuro, no lugar dos gastos recorrentes que ele tinha (RN-24). | Duplicar, clonar | `replicateRecurring` |
+| Replicar | Copiar os gastos recorrentes de um mês para o mês atual ou um mês futuro, no lugar dos gastos recorrentes que ele tinha (RN-24). | Duplicar, clonar | `replicateRecurring` |
 | Reserva financeira | Categoria do dinheiro guardado fora do app, em uma aplicação como um investimento atrelado ao CDI. Recomendado: 25% do salário. | Poupança, investimentos | `Category.RESERVE` |
 | Salário | Renda líquida mensal do usuário, sobre a qual o método calcula os valores recomendados. Cada mês tem o seu (RN-05). | Renda, receita, pagamento, salário bruto | `MonthlySalary` |
 | Tendência do mês | Se o gasto avulso projetado até o fim do mês fica dentro ou fora do recomendado para avulsos (RN-16). | Previsão, termo usado só para a reserva | `monthTrend` |
