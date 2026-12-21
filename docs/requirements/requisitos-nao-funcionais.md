@@ -1,6 +1,6 @@
 # Requisitos não funcionais
 
-- Versão: 0.1
+- Versão: 1.0
 - Data: 2026-12-20
 
 Os critérios que dependem de ferramentas, como o aparelho de referência e a forma de medir, são detalhados na Estratégia de Testes (fase 9). As decisões técnicas que estes requisitos pedem, como a estratégia offline e as versões mínimas de sistema, ficam para os ADRs da fase 4.
@@ -73,7 +73,7 @@ Use esta lista para não esquecer nenhuma dimensão. Nem todas precisam ter requ
 - **Característica:** Confiabilidade
 - **Requisito:** os dados do usuário devem ficar guardados na conta, e não só no aparelho.
 - **Justificativa:** trocar, perder ou formatar o celular não pode apagar o histórico do orçamento.
-- **Critério de aceitação:** ao entrar na conta em outro aparelho, todos os lançamentos, salários e a reserva inicial aparecem iguais aos do primeiro aparelho.
+- **Critério de aceitação:** ao entrar na conta em outro aparelho, todos os lançamentos, inclusive as atualizações do montante da reserva, e os salários aparecem iguais aos do primeiro aparelho.
 - **Prioridade:** Must
 - **Histórias relacionadas:** US-005
 
@@ -201,7 +201,7 @@ Use esta lista para não esquecer nenhuma dimensão. Nem todas precisam ter requ
 - **Característica:** Legal
 - **Requisito:** o usuário deve conseguir exercer os direitos que a LGPD dá ao titular dos dados.
 - **Justificativa:** a LGPD (art. 18) garante ao titular a confirmação da existência de tratamento, o acesso, a correção, a portabilidade e a eliminação dos seus dados.
-- **Critério de aceitação:** a correção é feita no próprio app, editando lançamentos, salários, a reserva inicial e o e-mail. A eliminação é feita no próprio app, com a exclusão da conta. A confirmação, o acesso e a portabilidade são pedidos por um canal de contato informado na Política de Privacidade e atendidos em até 15 dias, como prevê o art. 19.
+- **Critério de aceitação:** a correção é feita no próprio app, editando lançamentos, inclusive as atualizações do montante da reserva, salários e o e-mail. A eliminação é feita no próprio app, com a exclusão da conta. A confirmação, o acesso e a portabilidade são pedidos por um canal de contato informado na Política de Privacidade e atendidos em até 15 dias, como prevê o art. 19.
 - **Prioridade:** Must
 - **Histórias relacionadas:** US-004, US-008, US-009, US-010, US-017
 
@@ -219,7 +219,7 @@ Use esta lista para não esquecer nenhuma dimensão. Nem todas precisam ter requ
 - **Característica:** Legal
 - **Requisito:** o app deve coletar só os dados pessoais necessários para funcionar.
 - **Justificativa:** a LGPD (art. 6º, III) limita o tratamento ao mínimo necessário para a finalidade. Cada dado a menos é um dado a menos para proteger.
-- **Critério de aceitação:** o app coleta só o e-mail, a senha e os dados do orçamento (salários, reserva inicial e lançamentos). Ele não pede nome, CPF, telefone, dados bancários, contatos nem localização.
+- **Critério de aceitação:** o app coleta só o e-mail, a senha e os dados do orçamento (salários e lançamentos, inclusive o montante da reserva). Ele não pede nome, CPF, telefone, dados bancários, contatos nem localização.
 - **Prioridade:** Must
 - **Histórias relacionadas:** US-003, US-004
 
@@ -237,3 +237,4 @@ Use esta lista para não esquecer nenhuma dimensão. Nem todas precisam ter requ
 | Data | Versão | Descrição |
 | --- | --- | --- |
 | 2026-12-20 | 0.1 | Criação do documento, para aprovação do responsável pelo produto |
+| 2026-12-20 | 1.0 | Números dos critérios de aceitação validados e documento aprovado pelo responsável pelo produto |

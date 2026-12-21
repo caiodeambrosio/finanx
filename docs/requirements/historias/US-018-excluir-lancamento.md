@@ -2,7 +2,7 @@
 
 - Épico: Lançamentos
 - Prioridade: Must
-- Regras de negócio: RN-11, RN-14, RN-18, RN-19
+- Regras de negócio: RN-11, RN-14, RN-18
 - Requisitos não funcionais: RNF-05, RNF-18
 
 ## História
@@ -41,12 +41,10 @@ Funcionalidade: Excluir um lançamento
     Quando excluo esse lançamento
     Então a aba de março de 2027 deixa de aparecer no painel
 
-  Cenário: Exclusão que deixaria a reserva negativa
-    Dado que a reserva inicial é R$ 10.000,00
-    E que registrei um aporte de R$ 1.000,00 em janeiro de 2027 e um resgate de R$ 10.500,00 em fevereiro de 2027
-    Quando peço para excluir o aporte de janeiro
-    Então o aporte não é excluído
-    E vejo que o montante da reserva de fevereiro de 2027 ficaria negativo
+  Cenário: Excluir uma atualização do montante
+    Dado que informei o montante de R$ 10.000,00 em dezembro de 2026 e o de R$ 14.000,00 em fevereiro de 2027
+    Quando peço para excluir a atualização de fevereiro e confirmo
+    Então o montante da reserva de fevereiro de 2027 volta a ser R$ 10.000,00, o da última atualização anterior
 ```
 
 ## Observações

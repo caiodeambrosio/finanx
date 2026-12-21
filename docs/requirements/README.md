@@ -1,6 +1,6 @@
 # Especificação de Requisitos
 
-- Versão: 0.1
+- Versão: 1.0
 - Data: 2026-12-20
 
 Este é o índice da Especificação de Requisitos do Finanx. Ele lista os épicos e as histórias, com a prioridade de cada uma. O andamento das histórias fica no quadro de tarefas, e não aqui.
@@ -46,25 +46,30 @@ O levantamento foi feito em 2026-12-20, a partir de três fontes:
 | Tendência do mês | Projeção pelo ritmo dos gastos avulsos feitos, mais os planejados | RN-16, US-026 |
 | Previsão da reserva | Usa o aporte do mês selecionado, como no "neste cenário" da descrição inicial | RN-23, US-023 |
 
-### Propostas desta versão, a validar
+### Validação das propostas
 
-Os pontos abaixo não foram discutidos na entrevista. Eles foram propostos nesta versão e são validados pelo responsável pelo produto na aprovação da especificação:
+O levantamento deixou alguns pontos em aberto, que a versão 0.1 trouxe como propostas. O responsável pelo produto decidiu cada um deles em 2026-12-20, antes da aprovação:
 
-- RN-03: o mês é o do calendário, no fuso do aparelho.
-- RN-06: um mês sem salário próprio usa o do mês anterior.
-- RN-09: arredondamento para o centavo mais próximo, com a metade subindo.
-- RN-10: limites do valor (até R$ 9.999.999,99) e da descrição (até 60 caracteres).
-- RN-11: compra parcelada informada pelo valor da parcela, com a parcela inicial.
-- RN-12: a marcação de pago vem preenchida pela data, no registro.
-- RN-15: disponível negativo vira zero, e o mês que já terminou mostra a média diária.
-- RN-17: os resgates não são descontados do valor reservado.
-- RN-19: o montante da reserva nunca fica negativo.
-- RN-20: a média do gasto fixo inclui o próprio mês.
-- RN-21: duração da reserva com uma casa decimal, sem arredondar para cima.
-- RN-24: o replicar não apaga nem copia parcelas, e as cópias chegam não pagas.
-- US-006: o link de recuperação de senha vale por 1 hora.
-- US-017: a categoria de um gasto não pode virar Reserva Financeira, nem o contrário.
-- As prioridades MoSCoW das histórias.
+| Ponto | Decisão | Onde está |
+| --- | --- | --- |
+| Mês e "hoje" | Mês do calendário, no fuso do aparelho | RN-03 |
+| Mês sem salário informado | Usa o salário do mês anterior | RN-06 |
+| Arredondamento | Para o centavo mais próximo, com a metade subindo | RN-09 |
+| Limites do lançamento | Valor até R$ 9.999.999,99; descrição obrigatória, até 60 caracteres | RN-10 |
+| Compra parcelada | Informada pelo valor da parcela, com a parcela inicial | RN-11, US-013 |
+| Marcação de pago no registro | Vem preenchida pela data | RN-12 |
+| Disponível por dia | Negativo vira zero, com o valor ultrapassado em destaque; o mês que já terminou mostra a média diária | RN-15, US-025 |
+| Montante da reserva | Informado pelo usuário a qualquer momento, e não calculado. O mês sem atualização usa o último montante informado, e a reserva atual do cadastro é a primeira atualização | RN-18, US-004, US-029 |
+| Valor reservado | Soma dos aportes registrados no mês, que não alteram o montante | RN-17, US-014 |
+| Resgates | Ficam fora do MVP: o montante informado já reflete os resgates | US-015 descartada |
+| Montante negativo | Não é aceito | RN-19 |
+| Média do gasto fixo | Inclui o próprio mês e os dois anteriores | RN-20 |
+| Duração da reserva | Uma casa decimal, sem arredondar para cima | RN-21 |
+| Replicar | Não apaga nem copia parcelas, e as cópias chegam não pagas | RN-24, US-028 |
+| Link de recuperação de senha | Vale por 1 hora | US-006 |
+| Categoria de um gasto | Não pode virar Reserva Financeira, nem o contrário | US-017 |
+| Prioridades MoSCoW | Mantidas como na versão 0.1 | Tabelas abaixo |
+| Números dos requisitos não funcionais | Mantidos como na versão 0.1 | RNF-03 a RNF-23 |
 
 ## Épicos e histórias
 
@@ -97,8 +102,8 @@ Os épicos seguem a seção "Dentro do escopo" do Documento de Visão.
 | [US-011](historias/US-011-registrar-gasto.md) | Como usuário, quero registrar um gasto na hora em que ele acontece para que o painel do mês mostre sempre a minha situação real | Must |
 | [US-012](historias/US-012-planejar-gasto-avulso.md) | Como usuário, quero registrar os gastos avulsos que ainda vou fazer para saber quanto ainda posso gastar até o fim do mês | Must |
 | [US-013](historias/US-013-registrar-compra-parcelada.md) | Como usuário, quero registrar uma compra parcelada uma única vez para que cada parcela apareça no mês certo | Must |
-| [US-014](historias/US-014-registrar-aporte.md) | Como usuário, quero registrar quanto guardei na reserva para acompanhar o montante e quanto falta para a reserva de 6 meses | Must |
-| [US-015](historias/US-015-registrar-resgate.md) | Como usuário, quero registrar quando tiro dinheiro da reserva para que o montante continue certo e o resgate fique visível no mês | Must |
+| [US-014](historias/US-014-registrar-aporte.md) | Como usuário, quero registrar quanto guardei na reserva no mês para comparar com o valor que o método recomenda guardar | Must |
+| [US-029](historias/US-029-informar-montante-da-reserva.md) | Como usuário, quero informar quanto tenho na reserva, olhando o saldo da aplicação, para que a duração e a previsão da reserva usem o valor real | Must |
 | [US-016](historias/US-016-marcar-gasto-como-pago.md) | Como usuário, quero marcar os gastos já pagos para conferir as contas do mês e separar os gastos avulsos feitos dos planejados | Must |
 | [US-017](historias/US-017-editar-lancamento.md) | Como usuário, quero corrigir um lançamento para que os indicadores fiquem certos | Must |
 | [US-018](historias/US-018-excluir-lancamento.md) | Como usuário, quero excluir um lançamento registrado por engano, ou que não vai mais acontecer, para que ele deixe de contar nos indicadores | Must |
@@ -137,12 +142,15 @@ Estes itens ficam fora do MVP e não têm histórias nesta versão. Cada um ganh
 - Metas além da reserva de 6 meses, como a entrada de um apartamento
 - Ajuste dos percentuais do método pelo usuário
 - Cálculo dos rendimentos da reserva
+- Controle dos resgates da reserva: o usuário informa o montante, que já reflete os resgates
 - Versão web
 - Monetização: assinatura, compras no app ou anúncios
 - Contas compartilhadas entre pessoas, como um casal ou uma família
 - Login com Google ou com a Apple
 - Controle da fatura do cartão de crédito (limite, fatura atual e meta), que a planilha tem
 - Categorias além das quatro do método, como a categoria Educação da planilha
+
+**História descartada:** a US-015 (registrar um resgate da reserva) foi descartada na versão 1.0, quando os resgates saíram do MVP. O número não é reaproveitado.
 
 ## Cobertura do escopo do MVP
 
@@ -152,8 +160,8 @@ Revisão da especificação contra o Documento de Visão: cada item do escopo do
 | --- | --- |
 | Boas-vindas: explicação do objetivo do app e do método | US-001, US-002 |
 | Conta e perfil: cadastro, login, salário e reserva atuais, e exclusão da conta | US-003 a US-010 |
-| Lançamentos: registro manual, edição e exclusão nas quatro categorias, a partir do mês atual; gastos avulsos feitos e planejados; compras parceladas; marcação de pago | US-011 a US-018 |
-| Painel do mês: cada categoria comparada ao recomendado; aporte, montante, duração, previsão e resgates da reserva; gasto avulso e gasto avulso diário comparados ao recomendado; tendência do mês | US-019 a US-026 |
+| Lançamentos: registro manual, edição e exclusão nas quatro categorias, a partir do mês atual; gastos avulsos feitos e planejados; compras parceladas; marcação de pago; aportes e montante da reserva | US-011 a US-014, US-016 a US-018 e US-029 |
+| Painel do mês: cada categoria comparada ao recomendado; aporte, montante, duração e previsão da reserva; gasto avulso e gasto avulso diário comparados ao recomendado; tendência do mês | US-019 a US-026 |
 | Detalhe da categoria: gasto do mês comparado ao recomendado e lista editável dos lançamentos, para gastos fixos, variáveis e avulsos | US-027 |
 | Replicar: copiar os gastos fixos e variáveis para qualquer mês futuro | US-028 |
 
@@ -161,8 +169,8 @@ As métricas de sucesso da visão que dependem do app viraram requisitos não fu
 
 ## Pontos em aberto para as próximas fases
 
-- **Fase 3:** onde o usuário vê e edita os aportes e os resgates, já que a Reserva Financeira não tem tela de detalhe (US-017).
-- **Fase 3:** a forma visual dos indicadores e os textos das boas-vindas e da etapa da reserva inicial (US-001, US-004 e US-020).
+- **Fase 3:** onde o usuário vê e edita os aportes e as atualizações do montante, já que a Reserva Financeira não tem tela de detalhe (US-017).
+- **Fase 3:** a forma visual dos indicadores e os textos das boas-vindas e da etapa da reserva atual (US-001, US-004 e US-020).
 - **Fase 4:** a confirmação do e-mail no cadastro e a proteção contra a enumeração de contas (US-003).
 - **Fase 4:** a estratégia offline (RNF-05) e as versões mínimas de iOS e Android (RNF-17).
 - **Fase 4:** a forma de pedir a exclusão da conta pela web (US-009 e RNF-21).
@@ -179,3 +187,4 @@ As métricas de sucesso da visão que dependem do app viraram requisitos não fu
 | Data | Versão | Descrição |
 | --- | --- | --- |
 | 2026-12-20 | 0.1 | Criação do documento, para aprovação do responsável pelo produto |
+| 2026-12-20 | 1.0 | Propostas validadas pelo responsável pelo produto: o montante da reserva passa a ser informado pelo usuário, os resgates saem do MVP, a US-015 é descartada e a US-029 é criada. Aprovado pelo responsável pelo produto |

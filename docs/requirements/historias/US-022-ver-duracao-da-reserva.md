@@ -20,20 +20,20 @@ Funcionalidade: Duração da reserva
 
   Cenário: Três meses de histórico
     Dado que o gasto fixo foi de R$ 4.000,00 em dezembro de 2026, R$ 4.200,00 em janeiro e R$ 3.800,00 em fevereiro de 2027
-    E que o montante da reserva ao fim de fevereiro de 2027 é R$ 14.000,00
+    E que o montante da reserva de fevereiro de 2027 é R$ 14.000,00
     Quando abro o painel de fevereiro de 2027
     Então vejo a duração da reserva de 3,5 meses
 
   Cenário: Menos de três meses de histórico
     Dado que o gasto fixo foi de R$ 4.000,00 em dezembro de 2026 e R$ 4.400,00 em janeiro de 2027
-    E que o montante da reserva ao fim de janeiro de 2027 é R$ 11.000,00
+    E que o montante da reserva de janeiro de 2027 é R$ 11.000,00
     Quando abro o painel de janeiro de 2027
     Então a média do gasto fixo considerada é R$ 4.200,00
     E vejo a duração da reserva de 2,6 meses
 
   Cenário: Sem arredondar para cima
     Dado que a média do gasto fixo de fevereiro de 2027 é R$ 4.000,00
-    E que o montante da reserva ao fim de fevereiro é R$ 23.960,00
+    E que o montante da reserva de fevereiro é R$ 23.960,00
     Quando abro o painel de fevereiro de 2027
     Então vejo a duração da reserva de 5,9 meses
 

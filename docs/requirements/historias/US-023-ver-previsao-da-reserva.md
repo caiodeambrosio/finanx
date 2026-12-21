@@ -19,25 +19,25 @@ Funcionalidade: Previsão da reserva de 6 meses
     Dado que a média do gasto fixo de fevereiro de 2027 é R$ 4.000,00
 
   Cenário: Previsão
-    Dado que o montante da reserva ao fim de fevereiro de 2027 é R$ 14.000,00
+    Dado que o montante da reserva de fevereiro de 2027 é R$ 14.000,00
     E que o valor reservado de fevereiro é R$ 2.000,00
     Quando abro o painel de fevereiro de 2027
     Então vejo a meta da reserva de R$ 24.000,00
     E vejo que, neste cenário, a reserva de 6 meses é alcançada em 5 meses, em julho de 2027
 
   Cenário: Meses arredondados para cima
-    Dado que o montante da reserva ao fim de fevereiro de 2027 é R$ 14.000,00
+    Dado que o montante da reserva de fevereiro de 2027 é R$ 14.000,00
     E que o valor reservado de fevereiro é R$ 3.000,00
     Quando abro o painel de fevereiro de 2027
     Então vejo que, neste cenário, a reserva de 6 meses é alcançada em 4 meses, em junho de 2027
 
   Cenário: Meta já alcançada
-    Dado que o montante da reserva ao fim de fevereiro de 2027 é R$ 25.000,00
+    Dado que o montante da reserva de fevereiro de 2027 é R$ 25.000,00
     Quando abro o painel de fevereiro de 2027
     Então vejo que a reserva de 6 meses foi alcançada
 
   Cenário: Mês sem aporte
-    Dado que o montante da reserva ao fim de fevereiro de 2027 é R$ 14.000,00
+    Dado que o montante da reserva de fevereiro de 2027 é R$ 14.000,00
     E que fevereiro não tem aportes
     Quando abro o painel de fevereiro de 2027
     Então, no lugar da previsão, vejo um convite para registrar o aporte do mês
