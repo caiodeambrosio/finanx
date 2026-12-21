@@ -1,0 +1,250 @@
+# Especificação de UX/UI
+
+- Versão: 0.1
+- Data: 2026-12-21
+- Protótipo: ainda não criado
+
+Este documento é escrito ao longo da fase 3. Esta versão traz o contexto e os fluxos de usuário. As seções 3 a 6 (telas e navegação, design system, acessibilidade e validação) entram com as próximas tarefas da fase.
+
+## 1. Contexto
+
+As telas são para as duas personas do [Documento de Visão](../product/visao.md#partes-interessadas-e-usuários): quem já controla o orçamento em planilha e quer fazer isso pelo celular, e quem quer começar a controlar os gastos e ainda não conhece um método.
+
+Elas precisam resolver quatro situações:
+
+- **Entender o método:** a pessoa descobre em poucos passos como o salário é dividido e decide se o app serve para ela.
+- **Registrar na hora:** um gasto é registrado em menos de 15 segundos, a partir do painel do mês (RNF-01).
+- **Decidir no dia a dia:** a resposta para "posso gastar isso hoje?" aparece ao abrir o app, sem tocar nem rolar a tela (RNF-02).
+- **Planejar:** o usuário prepara os próximos meses e vê quando a reserva chega a 6 meses de gastos fixos.
+
+Os termos seguem o [glossário](../glossary.md). As histórias e as regras citadas estão na [Especificação de Requisitos](../requirements/README.md).
+
+## 2. Fluxos de usuário
+
+São seis fluxos, que cobrem as histórias principais do MVP. Rever o método (US-002), sair da conta (US-007), alterar o e-mail ou a senha (US-008) e excluir a conta (US-009) são caminhos curtos: não têm diagrama aqui e aparecem no mapa de navegação.
+
+Nos diagramas:
+
+- as formas arredondadas nas pontas marcam o início e o fim do fluxo;
+- os retângulos são telas, ou o que o app mostra nelas;
+- os retângulos de cantos arredondados são ações do usuário;
+- os losangos são decisões;
+- o texto numa seta é o que o usuário toca, ou a resposta de uma decisão.
+
+### Fluxo 1: Primeiro acesso (US-001, US-003 e US-004)
+
+Da abertura do app ao primeiro painel, ainda sem lançamentos.
+
+```mermaid
+flowchart TD
+    inicio(["Abre o app pela primeira vez neste aparelho"]) --> objetivos["Boas-vindas: os dois objetivos do app"]
+    objetivos -- "Avançar" --> metodo["Boas-vindas: o método e as quatro categorias"]
+    objetivos -- "Pular" --> criar["Criar conta"]
+    metodo -- "Avançar ou Pular" --> criar
+    criar -- "Já tenho conta" --> entrar(["Entrar: fluxo 2"])
+    criar --> dados("Informa e-mail e senha e aceita os dois documentos")
+    dados --> validos{"Dados válidos?"}
+    validos -- "Não" --> erro["Mostra o erro no campo"]
+    erro --> dados
+    validos -- "Sim" --> existe{"E-mail já tem conta?"}
+    existe -- "Sim" --> opcoes["Oferece entrar na conta ou recuperar a senha"]
+    opcoes --> entrar
+    existe -- "Não" --> salario["Salário e reserva atuais"]
+    salario --> valores("Informa o salário líquido e a reserva atual")
+    valores --> valoresValidos{"Valores válidos?"}
+    valoresValidos -- "Não" --> erroValores["Mostra o erro no campo"]
+    erroValores --> valores
+    valoresValidos -- "Sim" --> painel(["Painel do mês atual, sem lançamentos"])
+```
+
+- Os dois documentos são a Política de Privacidade e os Termos de Uso (RNF-19).
+- Quem não tem nada guardado informa a reserva atual de R$ 0,00.
+- Quem fecha o app antes de informar o salário volta para essa etapa ao abri-lo de novo, como mostra o fluxo 2.
+
+### Fluxo 2: Voltar ao app (US-005 e US-006)
+
+Da abertura do app, depois das boas-vindas, ao painel do mês atual.
+
+```mermaid
+flowchart TD
+    inicio(["Abre o app"]) --> sessao{"Sessão válida?"}
+    sessao -- "Sim" --> etapa{"Já informou o salário e a reserva?"}
+    etapa -- "Sim" --> painel(["Painel do mês atual"])
+    etapa -- "Não" --> salario(["Salário e reserva atuais: fluxo 1"])
+    sessao -- "Não" --> entrar["Entrar"]
+    entrar -- "Criar conta" --> criar(["Criar conta: fluxo 1"])
+    entrar --> dados("Informa e-mail e senha")
+    dados --> bloqueio{"5 erros nos últimos 15 minutos?"}
+    bloqueio -- "Sim" --> espera["Mostra quando pode tentar de novo"]
+    espera --> entrar
+    bloqueio -- "Não" --> corretos{"E-mail e senha corretos?"}
+    corretos -- "Sim" --> etapa
+    corretos -- "Não" --> erro["Avisa que o e-mail ou a senha estão incorretos"]
+    erro --> entrar
+    entrar -- "Esqueci a senha" --> recuperar["Recuperar a senha"]
+    recuperar --> email("Informa o e-mail")
+    email --> enviado["Avisa que, se houver uma conta, as instruções foram enviadas"]
+    enviado --> link("Abre o link recebido por e-mail")
+    link --> valido{"Link ainda vale?"}
+    valido -- "Não" --> novoLink["Oferece pedir um novo link"]
+    novoLink --> recuperar
+    valido -- "Sim" --> novaSenha["Nova senha"]
+    novaSenha -- "Salvar" --> entrar
+```
+
+- A sessão expira depois de 30 dias sem uso (RNF-12).
+- O link de recuperação vale por 1 hora e só pode ser usado uma vez.
+- Depois de criar a nova senha, o usuário entra com ela. As sessões abertas em outros aparelhos são encerradas.
+
+### Fluxo 3: Registrar um lançamento (US-011 a US-014 e US-029)
+
+Do botão Adicionar do painel ao lançamento salvo. O formulário é um só, e a categoria define os campos.
+
+```mermaid
+flowchart TD
+    painel(["Painel do mês"]) -- "Adicionar" --> novo["Novo lançamento, com a data sugerida"]
+    novo --> categoria{"Qual categoria?"}
+    categoria -- "Gastos Fixos, Variáveis ou Avulsos" --> gasto("Informa a descrição e o valor")
+    gasto --> parcelada{"Compra parcelada?"}
+    parcelada -- "Sim" --> parcelas("Informa o total de parcelas e a parcela inicial")
+    parcelas --> pago("Confere a data e a marcação de pago")
+    parcelada -- "Não" --> pago
+    categoria -- "Reserva Financeira" --> tipo{"Aporte ou montante?"}
+    tipo -- "Aporte" --> aporte("Informa quanto guardou")
+    tipo -- "Montante" --> montante("Informa quanto há na reserva")
+    aporte --> data("Confere a data e a descrição")
+    montante --> data
+    pago -- "Salvar" --> validos{"Dados válidos?"}
+    data -- "Salvar" --> validos
+    validos -- "Não" --> erro["Mostra o erro no campo e mantém o que foi preenchido"]
+    erro --> novo
+    validos -- "Sim" --> mes{"Data no mês selecionado?"}
+    mes -- "Sim" --> fim(["Volta à tela de origem, com os indicadores atualizados"])
+    mes -- "Não" --> outro(["Volta à tela de origem e avisa em que mês o lançamento entrou"])
+```
+
+- **Caminho mais curto:** Adicionar, categoria, descrição, valor e Salvar. A data e a marcação de pago já vêm preenchidas, para o registro caber nos 15 segundos do RNF-01.
+- **Data sugerida:** hoje, no painel do mês atual, ou o dia 1º, no painel de outro mês.
+- **Marcação de pago:** vem marcada se a data for hoje ou anterior, e desmarcada se for futura (RN-12). Um gasto avulso não pago é um gasto avulso planejado (RN-13).
+- **Compra parcelada:** o valor informado é o da parcela, e a parcela inicial vem preenchida com 1 (RN-11).
+- **Aporte e montante:** a descrição vem preenchida, e não há marcação de pago.
+
+### Fluxo 4: Acompanhar o mês (US-019 a US-027)
+
+Do painel, que abre no mês atual, aos lançamentos de cada categoria.
+
+```mermaid
+flowchart TD
+    inicio(["Abre o app, já autenticado"]) --> painel["Painel do mês, com o mês atual selecionado"]
+    painel -- "Aba de outro mês" --> outroMes["Painel do mês escolhido, com todos os indicadores dele"]
+    painel -- "Gastos Fixos, Variáveis ou Avulsos" --> temGastos{"Há gastos da categoria no mês?"}
+    temGastos -- "Sim" --> detalhe["Detalhe da categoria: gasto do mês, recomendado e lista"]
+    temGastos -- "Não" --> vazio["Detalhe da categoria sem gastos, com a opção de registrar um"]
+    painel -- "Reserva Financeira" --> reserva["Lista dos aportes e das atualizações do montante, no próprio painel"]
+    painel -- "Convite ou aviso" --> novo(["Novo lançamento: fluxo 3"])
+    vazio -- "Registrar" --> novo
+    detalhe -- "Um gasto da lista" --> editar(["Editar lançamento: fluxo 5"])
+    reserva -- "Um item da lista" --> editar
+```
+
+O painel de outro mês tem os mesmos caminhos do painel do mês atual. Ao abrir, o painel mostra o gasto avulso comparado ao recomendado e o disponível por dia, sem nenhum toque (RNF-02).
+
+Quando falta um dado, o app convida a registrá-lo, e o formulário abre com a categoria já escolhida:
+
+| Situação | O que aparece | O formulário abre em |
+| --- | --- | --- |
+| Sem gastos fixos nos meses da média (US-022) | Um convite para registrar os gastos fixos, no lugar da duração e da previsão da reserva | Gastos Fixos |
+| Mês sem aporte (US-023) | Um convite para registrar o aporte do mês, no lugar da previsão da reserva | Reserva Financeira, aporte |
+| Montante não atualizado no mês (US-021) | Um aviso junto do montante da reserva | Reserva Financeira, montante |
+| Categoria sem gastos no mês (US-027) | A opção de registrar um gasto, no detalhe da categoria | A categoria do detalhe |
+
+### Fluxo 5: Manter os lançamentos (US-016 a US-018)
+
+Da lista de lançamentos à correção, à exclusão ou à marcação de pago.
+
+```mermaid
+flowchart TD
+    lista(["Detalhe da categoria ou lista da reserva"]) -- "Marcação de pago" --> marcado(["Atualiza o gasto, sem sair da lista"])
+    lista -- "Um lançamento" --> editar["Editar lançamento"]
+    editar -- "Salvar" --> validos{"Dados válidos?"}
+    validos -- "Não" --> erro["Mostra o erro no campo"]
+    erro --> editar
+    validos -- "Sim" --> parcelaEdicao{"É uma parcela?"}
+    parcelaEdicao -- "Sim" --> alcanceEdicao("Escolhe só esta parcela, ou esta e as seguintes")
+    parcelaEdicao -- "Não" --> fim(["Volta à lista, com os indicadores atualizados"])
+    alcanceEdicao --> fim
+    editar -- "Excluir" --> parcelaExclusao{"É uma parcela?"}
+    parcelaExclusao -- "Sim" --> alcanceExclusao("Escolhe só esta parcela, ou esta e as seguintes")
+    parcelaExclusao -- "Não" --> confirmar["Confirmação, que diz o que será apagado"]
+    alcanceExclusao --> confirmar
+    confirmar -- "Cancelar" --> editar
+    confirmar -- "Excluir" --> fim
+```
+
+- A marcação de pago só existe nos gastos. Os aportes e as atualizações do montante não a têm (RN-12).
+- A categoria de um gasto só muda entre Gastos Fixos, Variáveis e Avulsos (US-017).
+- Um lançamento que muda de mês ou de categoria sai da lista.
+- Se um mês que não é o atual fica sem lançamentos, a aba dele deixa de aparecer (US-019), e o app volta ao painel do mês atual.
+
+### Fluxo 6: Virar o mês (US-010, US-028 e US-029)
+
+Do primeiro acesso num mês novo ao painel com as contas, o salário e o montante em dia. As três partes são independentes: o usuário faz só as que precisar, em qualquer ordem.
+
+```mermaid
+flowchart TD
+    inicio(["Abre o app num mês novo"]) --> painel["Painel do mês atual, ainda sem as contas do mês"]
+    painel -- "Aba do mês anterior" --> anterior["Painel do mês anterior"]
+    anterior -- "Replicar" --> recorrentes{"Há gastos fixos ou variáveis, além de parcelas?"}
+    recorrentes -- "Não" --> nada["Avisa que não há gastos para replicar"]
+    nada --> anterior
+    recorrentes -- "Sim" --> destino("Escolhe o mês destino: o atual ou um futuro")
+    destino --> confirmar["Confirmação: quantos gastos serão apagados e quantos serão copiados"]
+    confirmar -- "Cancelar" --> anterior
+    confirmar -- "Replicar" --> fim(["Painel do mês atualizado"])
+    painel -- "Salário do mês" --> salario["Editar o salário do mês"]
+    salario -- "Salvar" --> valido{"Valor válido?"}
+    valido -- "Não" --> erro["Mostra o erro no campo"]
+    erro --> salario
+    valido -- "Sim" --> fim
+    painel -- "Aviso do montante" --> montante["Novo lançamento, em Reserva Financeira, montante: fluxo 3"]
+    montante -- "Salvar" --> fim
+```
+
+- **Replicar:** o app abre o painel do mês destino, para o usuário ajustar os valores que mudaram. As cópias chegam não pagas, e as parcelas não são copiadas nem apagadas (RN-24). Quem prefere se adiantar replica antes da virada, para um mês futuro.
+- **Salário:** a mudança vale para o mês selecionado e para os seguintes que não têm salário próprio (RN-06). Quem recebe o mesmo valor todo mês não precisa fazer nada.
+- **Montante:** o usuário consulta o saldo da aplicação e informa o valor. Enquanto não informa, o painel usa o da última atualização.
+
+## 7. Decisões e pendências
+
+### Decisões do responsável pelo produto
+
+Decididas na validação de 2026-12-21, no desenho dos fluxos.
+
+| Tema | Decisão | Motivo | Onde está |
+| --- | --- | --- | --- |
+| Mês destino do replicar | Aceita também o mês atual, e não só os futuros | Quem abre o app no começo do mês, com o painel vazio, ainda consegue trazer as contas do mês anterior | Fluxo 6, RN-24, US-028 |
+| Aportes e atualizações do montante | Aparecem numa lista no próprio painel, aberta ao tocar em Reserva Financeira | A Reserva Financeira não tem tela de detalhe (descrição inicial, item 13), e são poucos lançamentos por mês | Fluxos 4 e 5, US-017, US-021 |
+| Salário do mês | É mostrado e alterado no painel do mês | Fica claro qual mês está sendo alterado | Fluxo 6, US-010 |
+| Registro de um lançamento | Um formulário só, em que a categoria define os campos | Um toque a menos em cada gasto, por causa dos 15 segundos do RNF-01 | Fluxo 3 |
+
+### Comportamentos definidos nos fluxos
+
+As histórias não diziam para onde o app vai em alguns pontos. Os fluxos definem que:
+
+- depois de salvar um lançamento com data em outro mês, o mês selecionado continua o mesmo, e o app avisa em que mês o lançamento entrou (fluxo 3);
+- a exclusão fica na tela de edição, e não na lista (fluxo 5);
+- quando a aba do mês selecionado deixa de existir, o app volta ao painel do mês atual (fluxo 5);
+- depois de replicar, o app abre o painel do mês destino (fluxo 6).
+
+### Pendências
+
+- **Wireframes:** como o painel de um mês ainda sem contas mostra ao usuário que ele pode replicar o mês anterior.
+- **Fase 4:** se o aviso de e-mail que já tem conta, no fluxo 1, é trocado por uma mensagem enviada ao e-mail (US-003).
+- **Fase 4:** onde abre o link de recuperação de senha do fluxo 2, no app ou no navegador.
+- **Fase 4:** o que muda nos fluxos sem conexão, se o uso sem internet entrar no MVP (RNF-05).
+
+## Histórico de versões
+
+| Data | Versão | Descrição |
+| --- | --- | --- |
+| 2026-12-21 | 0.1 | Criação do documento, com o contexto e os fluxos de usuário |

@@ -52,4 +52,4 @@ Funcionalidade: Alterar o salário de um mês
 
 ## Observações
 
-- Onde o salário do mês é alterado é definido na fase 3.
+- O salário é mostrado e alterado no painel do mês, para o mês selecionado. Decidido na validação de 2026-12-21, na [especificação de UX/UI](../../design/especificacao-de-ux.md).

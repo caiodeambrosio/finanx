@@ -38,8 +38,15 @@ Funcionalidade: Aporte do mês e montante da reserva
     Quando abro o painel de fevereiro de 2027
     Então vejo o valor reservado de R$ 1.250,00 de R$ 1.250,00 recomendados
     E vejo o montante da reserva de R$ 11.000,00, o da última atualização
+
+  Cenário: Ver os lançamentos da reserva
+    Dado que informei o montante de R$ 11.000,00 em 10/01/2027
+    Quando toco em Reserva Financeira no painel de janeiro de 2027
+    Então vejo, no próprio painel, a lista com o aporte de R$ 1.000,00 e a atualização do montante de R$ 11.000,00
+    E, quando toco num deles, abro a edição do lançamento (US-017)
 ```
 
 ## Observações
 
 - O montante é o informado pelo usuário (US-029), que já inclui os rendimentos e os resgates. O app não calcula rendimentos nem controla resgates.
+- A lista dos lançamentos da reserva fica no próprio painel porque a Reserva Financeira não tem tela de detalhe (descrição inicial, item 13). Decidido na validação de 2026-12-21.

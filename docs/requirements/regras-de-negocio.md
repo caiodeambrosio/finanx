@@ -1,9 +1,9 @@
 # Regras de negócio
 
-- Versão: 1.0
-- Data: 2026-12-20
+- Versão: 1.1
+- Data: 2026-12-21
 
-As regras vêm de três fontes, citadas na coluna "Origem": a [descrição inicial do app](../product/descricao-inicial.md); a entrevista com o responsável pelo produto no levantamento, em 2026-12-20; e a validação de 2026-12-20, em que o responsável pelo produto decidiu os pontos que o levantamento deixou em aberto. Os termos seguem o [glossário](../glossary.md).
+As regras vêm de quatro fontes, citadas na coluna "Origem": a [descrição inicial do app](../product/descricao-inicial.md); a entrevista com o responsável pelo produto no levantamento, em 2026-12-20; a validação de 2026-12-20, em que o responsável pelo produto decidiu os pontos que o levantamento deixou em aberto; e a validação de 2026-12-21, no desenho dos fluxos de usuário. Os termos seguem o [glossário](../glossary.md).
 
 ## Catálogo
 
@@ -32,7 +32,7 @@ As regras vêm de três fontes, citadas na coluna "Origem": a [descrição inici
 | RN-21 | Duração da reserva = montante da reserva ÷ média do gasto fixo, em meses, com uma casa decimal e sem arredondar para cima (ex.: 5,99 vira 5,9). Se a média for zero, a duração não é calculada. | Cálculo | Estática | Descrição inicial, item 4.2.3. Casa decimal: validação de 2026-12-20 |
 | RN-22 | A meta da reserva é 6 × a média do gasto fixo. Ela está alcançada quando o montante da reserva é igual ou maior que a meta. | Fato | Dinâmica | Descrição inicial, itens 1.1.1 e 4.2.4 |
 | RN-23 | Meses até a meta = (meta da reserva − montante da reserva) ÷ valor reservado do mês selecionado, arredondado para cima. A previsão da reserva é o mês selecionado mais esse número de meses. Se a meta já estiver alcançada, o painel informa isso. Se o mês não tiver aporte ou a média do gasto fixo for zero, a previsão não é calculada. | Cálculo | Estática | Descrição inicial, item 4.2.4, e entrevista de 2026-12-20 |
-| RN-24 | Replicar copia os gastos recorrentes de um mês para um mês destino, que precisa ser posterior ao mês atual e diferente do mês de origem. Antes de copiar, apaga os gastos recorrentes do destino. Parcelas não são apagadas nem copiadas. As cópias mantêm descrição, valor, categoria e dia (ou o último dia do mês, quando ele não tem esse dia) e chegam não pagas. Gastos avulsos, aportes e atualizações do montante do destino não mudam. Se a origem não tiver gastos recorrentes além de parcelas, nada é feito. | Ativador de ação | Estática | Descrição inicial, item 4.4. Parcelas, dia e marcação de pago: validação de 2026-12-20 |
+| RN-24 | Replicar copia os gastos recorrentes de um mês para um mês destino, que precisa ser o mês atual ou um mês posterior a ele, e diferente do mês de origem. Antes de copiar, apaga os gastos recorrentes do destino. Parcelas não são apagadas nem copiadas. As cópias mantêm descrição, valor, categoria e dia (ou o último dia do mês, quando ele não tem esse dia) e chegam não pagas. Gastos avulsos, aportes e atualizações do montante do destino não mudam. Se a origem não tiver gastos recorrentes além de parcelas, nada é feito. | Ativador de ação | Estática | Descrição inicial, item 4.4. Parcelas, dia e marcação de pago: validação de 2026-12-20. Mês atual como destino: validação de 2026-12-21 |
 
 ## Exemplos
 
@@ -66,3 +66,4 @@ Os exemplos servem de base para os testes das regras de cálculo. Todos partem d
 | --- | --- | --- |
 | 2026-12-20 | 0.1 | Criação do documento, para aprovação do responsável pelo produto |
 | 2026-12-20 | 1.0 | Propostas validadas pelo responsável pelo produto. O montante da reserva passa a ser informado pelo usuário, e os resgates saem do MVP (RN-02, RN-12, RN-17, RN-18, RN-19 e RN-24). Aprovado pelo responsável pelo produto |
+| 2026-12-21 | 1.1 | O replicar aceita também o mês atual como destino, por decisão do responsável pelo produto no desenho dos fluxos de usuário (RN-24) |

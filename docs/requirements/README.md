@@ -1,7 +1,7 @@
 # Especificação de Requisitos
 
-- Versão: 1.0
-- Data: 2026-12-20
+- Versão: 1.1
+- Data: 2026-12-21
 
 Este é o índice da Especificação de Requisitos do Finanx. Ele lista os épicos e as histórias, com a prioridade de cada uma. O andamento das histórias fica no quadro de tarefas, e não aqui.
 
@@ -131,7 +131,7 @@ Os épicos seguem a seção "Dentro do escopo" do Documento de Visão.
 
 | ID | História | Prioridade |
 | --- | --- | --- |
-| [US-028](historias/US-028-replicar-gastos-recorrentes.md) | Como usuário, quero copiar os gastos fixos e variáveis de um mês para um mês futuro para não registrar as mesmas contas todo mês | Must |
+| [US-028](historias/US-028-replicar-gastos-recorrentes.md) | Como usuário, quero copiar os gastos fixos e variáveis de um mês para o mês atual ou um mês futuro para não registrar as mesmas contas todo mês | Must |
 
 ### Fora do MVP (Won't desta vez)
 
@@ -163,13 +163,12 @@ Revisão da especificação contra o Documento de Visão: cada item do escopo do
 | Lançamentos: registro manual, edição e exclusão nas quatro categorias, a partir do mês atual; gastos avulsos feitos e planejados; compras parceladas; marcação de pago; aportes e montante da reserva | US-011 a US-014, US-016 a US-018 e US-029 |
 | Painel do mês: cada categoria comparada ao recomendado; aporte, montante, duração e previsão da reserva; gasto avulso e gasto avulso diário comparados ao recomendado; tendência do mês | US-019 a US-026 |
 | Detalhe da categoria: gasto do mês comparado ao recomendado e lista editável dos lançamentos, para gastos fixos, variáveis e avulsos | US-027 |
-| Replicar: copiar os gastos fixos e variáveis para qualquer mês futuro | US-028 |
+| Replicar: copiar os gastos fixos e variáveis para o mês atual ou qualquer mês futuro | US-028 |
 
 As métricas de sucesso da visão que dependem do app viraram requisitos não funcionais: o registro em menos de 15 segundos (RNF-01) e o indicador de avulsos sem nenhum toque (RNF-02).
 
 ## Pontos em aberto para as próximas fases
 
-- **Fase 3:** onde o usuário vê e edita os aportes e as atualizações do montante, já que a Reserva Financeira não tem tela de detalhe (US-017).
 - **Fase 3:** a forma visual dos indicadores e os textos das boas-vindas e da etapa da reserva atual (US-001, US-004 e US-020).
 - **Fase 4:** a confirmação do e-mail no cadastro e a proteção contra a enumeração de contas (US-003).
 - **Fase 4:** a estratégia offline (RNF-05) e as versões mínimas de iOS e Android (RNF-17).
@@ -188,3 +187,4 @@ As métricas de sucesso da visão que dependem do app viraram requisitos não fu
 | --- | --- | --- |
 | 2026-12-20 | 0.1 | Criação do documento, para aprovação do responsável pelo produto |
 | 2026-12-20 | 1.0 | Propostas validadas pelo responsável pelo produto: o montante da reserva passa a ser informado pelo usuário, os resgates saem do MVP, a US-015 é descartada e a US-029 é criada. Aprovado pelo responsável pelo produto |
+| 2026-12-21 | 1.1 | Decisões do responsável pelo produto no desenho dos fluxos de usuário: o replicar aceita também o mês atual como destino (US-028), o salário é alterado no painel do mês (US-010), e os lançamentos da reserva aparecem numa lista no próprio painel (US-017 e US-021) |
