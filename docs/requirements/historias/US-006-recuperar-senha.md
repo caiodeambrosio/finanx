@@ -40,4 +40,4 @@ Funcionalidade: Recuperar a senha
 
 ## Observações
 
-- A validade de 1 hora do link é uma proposta, a validar.
+- A validade de 1 hora do link foi decidida na validação de 2026-12-20.

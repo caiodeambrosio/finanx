@@ -2,7 +2,7 @@
 
 - Épico: Conta e perfil
 - Prioridade: Must
-- Regras de negócio: RN-04, RN-05, RN-06, RN-18
+- Regras de negócio: RN-04, RN-05, RN-06, RN-18, RN-19
 - Requisitos não funcionais: RNF-16, RNF-20, RNF-22
 
 ## História
@@ -19,12 +19,12 @@ Funcionalidade: Salário e reserva atuais
     Dado que criei a conta em 20/12/2026
     Quando informo o salário líquido de R$ 5.000,00 e a reserva atual de R$ 10.000,00
     Então dezembro de 2026 passa a ser o meu primeiro mês, com salário de R$ 5.000,00
-    E o montante da reserva começa em R$ 10.000,00
+    E o montante da reserva de dezembro de 2026 é R$ 10.000,00, registrado como a primeira atualização do montante, com a data 20/12/2026
     E vou para o painel de dezembro de 2026, sem lançamentos
 
   Cenário: Sem reserva
     Quando informo o salário de R$ 5.000,00 e a reserva atual de R$ 0,00
-    Então o montante da reserva começa em R$ 0,00
+    Então o montante da reserva de dezembro de 2026 é R$ 0,00
 
   Cenário: Salário em branco
     Quando deixo o salário em branco
@@ -41,13 +41,13 @@ Funcionalidade: Salário e reserva atuais
     Quando abro o app de novo
     Então volto para esta etapa
 
-  Cenário: Corrigir a reserva inicial
-    Dado que informei a reserva inicial de R$ 10.000,00
-    Quando a corrijo para R$ 12.000,00 no perfil
-    Então o montante da reserva de todos os meses aumenta R$ 2.000,00
+  Cenário: Corrigir a reserva informada no cadastro
+    Dado que informei a reserva atual de R$ 10.000,00 no cadastro e nenhuma outra atualização do montante
+    Quando edito essa atualização do montante para R$ 12.000,00
+    Então o montante da reserva de dezembro de 2026 e dos meses seguintes passa a ser R$ 12.000,00
 ```
 
 ## Observações
 
-- O texto da etapa precisa deixar claro que a reserva atual inclui tudo o que já foi guardado até hoje e que só os aportes feitos a partir de agora devem ser registrados. Assim, um aporte do primeiro mês feito antes do cadastro não conta duas vezes.
+- A reserva atual é a primeira atualização do montante (RN-18). Depois, o usuário informa o novo montante quando quiser (US-029).
 - O salário informado aqui é o do primeiro mês. Os meses seguintes usam esse salário até o usuário mudá-lo (RN-06 e US-010).

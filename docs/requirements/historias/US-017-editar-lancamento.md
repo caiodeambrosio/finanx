@@ -46,7 +46,7 @@ Funcionalidade: Editar um lançamento
     Dado que registrei um aporte de R$ 1.250,00 em janeiro de 2027
     Quando altero o valor do aporte para R$ 1.000,00
     Então o valor reservado de janeiro passa a ser R$ 1.000,00
-    E o montante da reserva de janeiro e dos meses seguintes diminui R$ 250,00
+    E o montante da reserva não muda
 
   Cenário: Dados inválidos
     Quando deixo a descrição em branco, informo o valor R$ 0,00 ou uma data antes do primeiro mês
@@ -56,6 +56,6 @@ Funcionalidade: Editar um lançamento
 
 ## Observações
 
-- A categoria de um gasto só pode mudar entre Gastos Fixos, Gastos Variáveis e Gastos Avulsos. Para transformar um gasto em aporte, ou o contrário, o usuário exclui o lançamento e registra outro. Proposta, a validar.
-- A categoria Reserva Financeira não tem tela de detalhe (descrição inicial, item 13). A fase 3 define onde o usuário encontra os aportes e os resgates para editá-los.
-- O RN-19 também vale aqui: uma edição que deixe o montante da reserva negativo em algum mês não é aceita.
+- A categoria de um gasto só pode mudar entre Gastos Fixos, Gastos Variáveis e Gastos Avulsos. Para transformar um gasto em aporte, ou o contrário, o usuário exclui o lançamento e registra outro. Decidido na validação de 2026-12-20.
+- A categoria Reserva Financeira não tem tela de detalhe (descrição inicial, item 13). A fase 3 define onde o usuário encontra os aportes e as atualizações do montante para editá-los.
+- O RN-19 também vale aqui: uma atualização do montante não aceita um valor negativo.

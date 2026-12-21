@@ -46,4 +46,4 @@ Funcionalidade: Tendência do mês
 ## Observações
 
 - A projeção pelo ritmo foi decidida na entrevista de 2026-12-20. No começo do mês, com poucos dias decorridos, a projeção varia muito a cada gasto. A fase 3 pode avaliar como mostrar isso.
-- A prioridade Should é uma proposta, a validar: o painel já mostra o gasto avulso comparado ao recomendado (US-024) e o disponível por dia (US-025), e o MVP faz sentido sem a tendência.
+- A prioridade Should foi confirmada na validação de 2026-12-20: o painel já mostra o gasto avulso comparado ao recomendado (US-024) e o disponível por dia (US-025), e o MVP faz sentido sem a tendência.

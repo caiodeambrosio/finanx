@@ -1,6 +1,6 @@
 # Documento de Visão
 
-- Versão: 1.1
+- Versão: 1.2
 - Data: 2026-12-20
 - Ponto de partida: [briefing](briefing.md) e [descrição inicial do app](descricao-inicial.md)
 - Nome do produto: "Finanx" é um nome genérico, usado por enquanto
@@ -31,7 +31,7 @@ O modelo de monetização ainda não foi decidido. O MVP não cobra nada do usu�
 
 ## Objetivos e métricas de sucesso
 
-As metas abaixo são uma proposta para o responsável pelo produto validar.
+As metas abaixo foram aprovadas pelo responsável pelo produto junto com a versão 1.0 deste documento.
 
 | Objetivo | Métrica | Meta |
 | --- | --- | --- |
@@ -70,7 +70,7 @@ Fontes: comparativos de [Canaltech](https://canaltech.com.br/apps/organizze-ou-m
 - **Boas-vindas:** explicação do objetivo do app e do método 50/15/10/25.
 - **Conta e perfil:** cadastro, login, salário e reserva atuais, e exclusão da conta, que as lojas e a LGPD exigem.
 - **Lançamentos:** registro manual, edição e exclusão de lançamentos, cada um em uma das quatro categorias, a partir do mês atual, que começa vazio no primeiro acesso. Gastos avulsos já feitos e gastos avulsos planejados para o mês atual ou para meses futuros. Compras parceladas, com uma parcela em cada mês. Marcação de pago em cada gasto, que separa os gastos avulsos feitos dos planejados e serve de checklist das contas do mês.
-- **Painel do mês:** para cada mês, o gasto de cada categoria comparado ao recomendado; o aporte do mês na reserva, o montante da reserva, a duração dela em meses, a previsão de quando ela chega a 6 meses e o destaque dos resgates do mês; o gasto avulso do mês e o gasto avulso diário, cada um comparado ao recomendado, e a tendência de o mês fechar dentro ou fora do orçamento.
+- **Painel do mês:** para cada mês, o gasto de cada categoria comparado ao recomendado; o aporte do mês na reserva, o montante da reserva, informado pelo usuário, a duração dela em meses e a previsão de quando ela chega a 6 meses; o gasto avulso do mês e o gasto avulso diário, cada um comparado ao recomendado, e a tendência de o mês fechar dentro ou fora do orçamento.
 - **Detalhe da categoria:** para gastos fixos, variáveis e avulsos, o gasto do mês comparado ao recomendado e a lista dos lançamentos da categoria, que podem ser editados.
 - **Replicar:** copiar os gastos fixos e variáveis de um mês para qualquer mês futuro.
 
@@ -81,6 +81,7 @@ Fontes: comparativos de [Canaltech](https://canaltech.com.br/apps/organizze-ou-m
 - Metas além da reserva de 6 meses, como a entrada de um apartamento.
 - Ajuste dos percentuais do método pelo usuário: no MVP eles são fixos.
 - Cálculo dos rendimentos da reserva.
+- Controle dos resgates da reserva. O usuário informa o montante da reserva, que já reflete os resgates.
 - Versão web.
 - Monetização: assinatura, compras no app ou anúncios.
 - Contas compartilhadas entre pessoas, como um casal ou uma família.
@@ -101,7 +102,7 @@ Fontes: comparativos de [Canaltech](https://canaltech.com.br/apps/organizze-ou-m
 - O método 50/15/10/25 serve também para pessoas além do autor.
 - Outras pessoas, além do autor, têm interesse no produto. Isso ainda não foi verificado.
 - Registrar à mão todos os lançamentos do mês é aceitável para o usuário, até o upload de extratos e faturas chegar, depois do MVP.
-- A reserva fica fora do app, em uma aplicação financeira como um investimento atrelado ao CDI. O app só registra os aportes e o montante, sem se conectar à conta.
+- A reserva fica fora do app, em uma aplicação financeira como um investimento atrelado ao CDI. O app só registra os aportes e o montante informado pelo usuário, sem se conectar à conta.
 
 ## Histórico de versões
 
@@ -111,3 +112,4 @@ Fontes: comparativos de [Canaltech](https://canaltech.com.br/apps/organizze-ou-m
 | 2026-12-20 | 0.2 | Escopo do MVP ajustado às definições da descrição inicial (itens 4, 4.4 e 6 a 16) |
 | 2026-12-20 | 1.0 | Aprovado pelo responsável pelo produto |
 | 2026-12-20 | 1.1 | Marcação de pago incluída no escopo do MVP, por decisão do responsável pelo produto no levantamento de requisitos |
+| 2026-12-20 | 1.2 | Resgates da reserva fora do escopo do MVP, e montante da reserva informado pelo usuário, por decisão do responsável pelo produto na validação dos requisitos. A introdução das metas passa a registrar que elas foram aprovadas na versão 1.0 |

@@ -51,6 +51,6 @@ Funcionalidade: Registrar uma compra parcelada
 
 ## Observações
 
-- O usuário informa o valor da parcela, e não o total da compra, porque é o valor que aparece na fatura e porque assim não há diferenças de arredondamento entre as parcelas. Proposta, a validar.
+- O usuário informa o valor da parcela, e não o total da compra, porque é o valor que aparece na fatura e porque assim não há diferenças de arredondamento entre as parcelas. Decidido na validação de 2026-12-20.
 - A parcela inicial permite registrar compras e financiamentos que começaram antes do primeiro mês, como o financiamento do exemplo.
 - Editar e excluir parcelas está nas US-017 e US-018.

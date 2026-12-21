@@ -69,5 +69,5 @@ Funcionalidade: Replicar os gastos recorrentes
 
 ## Observações
 
-- As parcelas não são copiadas nem apagadas porque já existem em cada mês da compra (RN-11). Copiá-las duplicaria a parcela no mês destino. Proposta, a validar.
-- As cópias chegam não pagas porque são as contas de um mês que ainda não chegou. Proposta, a validar.
+- As parcelas não são copiadas nem apagadas porque já existem em cada mês da compra (RN-11). Copiá-las duplicaria a parcela no mês destino. Decidido na validação de 2026-12-20.
+- As cópias chegam não pagas porque são as contas de um mês que ainda não chegou. Decidido na validação de 2026-12-20.

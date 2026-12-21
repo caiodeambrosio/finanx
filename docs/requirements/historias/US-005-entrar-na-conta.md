@@ -23,7 +23,7 @@ Funcionalidade: Entrar na conta
   Cenário: Outro aparelho
     Dado que registrei lançamentos num celular
     Quando entro na mesma conta em outro celular
-    Então vejo os mesmos lançamentos, salários e reserva inicial
+    Então vejo os mesmos lançamentos e salários
 
   Cenário: E-mail ou senha incorretos
     Quando entro com a senha errada
