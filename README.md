@@ -18,7 +18,7 @@ A definir na fase 6.
 
 ## Documentação
 
-- Processo de desenvolvimento: [Engineering Handbook](https://github.com/caiodeambrosio/engineering-handbook/blob/5cf1e2b9bee9bda6d537a8e13a1ae9daa908e33c/guia-de-desenvolvimento.md), na versão do commit `5cf1e2b`
+- Processo de desenvolvimento: [Engineering Handbook](https://github.com/caiodeambrosio/engineering-handbook/blob/25e17ec7b4d8d61819e90eabd124296e346c39c0/guia-de-desenvolvimento.md), na versão do commit `25e17ec`
 - Briefing: [`docs/product/briefing.md`](docs/product/briefing.md)
 - Descrição inicial do app, escrita pelo responsável pelo produto: [`docs/product/descricao-inicial.md`](docs/product/descricao-inicial.md)
 - Documento de Visão: [`docs/product/visao.md`](docs/product/visao.md)
@@ -28,7 +28,7 @@ A definir na fase 6.
 
 ## Contribuição
 
-O projeto segue as [convenções do Engineering Handbook](https://github.com/caiodeambrosio/engineering-handbook/blob/5cf1e2b9bee9bda6d537a8e13a1ae9daa908e33c/guia-de-desenvolvimento.md#convenções): desenvolvimento trunk-based com branches curtas, mensagens no padrão Conventional Commits e toda mudança entrando por Pull Request.
+O projeto segue as [convenções do Engineering Handbook](https://github.com/caiodeambrosio/engineering-handbook/blob/25e17ec7b4d8d61819e90eabd124296e346c39c0/guia-de-desenvolvimento.md#convenções): desenvolvimento trunk-based com branches curtas, mensagens no padrão Conventional Commits e toda mudança entrando por Pull Request.
 
 ## Licença
 

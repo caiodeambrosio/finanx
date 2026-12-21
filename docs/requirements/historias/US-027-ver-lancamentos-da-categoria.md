@@ -13,7 +13,6 @@ Como usuário, quero ver todos os gastos de uma categoria no mês para entender 
 
 ```gherkin
 Funcionalidade: Detalhe da categoria
-  Como usuário, quero ver todos os gastos de uma categoria no mês para entender de onde vem o gasto e corrigir o que estiver errado.
 
   Contexto:
     Dado que o salário de janeiro de 2027 é R$ 5.000,00

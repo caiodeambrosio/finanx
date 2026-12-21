@@ -13,7 +13,6 @@ Como usuário, quero registrar uma compra parcelada uma única vez para que cada
 
 ```gherkin
 Funcionalidade: Registrar uma compra parcelada
-  Como usuário, quero registrar uma compra parcelada uma única vez para que cada parcela apareça no mês certo.
 
   Contexto:
     Dado que o meu primeiro mês é dezembro de 2026

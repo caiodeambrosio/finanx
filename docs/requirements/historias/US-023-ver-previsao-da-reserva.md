@@ -13,7 +13,6 @@ Como usuário, quero saber em que mês a minha reserva chega a 6 meses de gastos
 
 ```gherkin
 Funcionalidade: Previsão da reserva de 6 meses
-  Como usuário, quero saber em que mês a minha reserva chega a 6 meses de gastos fixos, se eu continuar guardando o que guardei neste mês, para planejar os meus próximos passos.
 
   Contexto:
     Dado que a média do gasto fixo de fevereiro de 2027 é R$ 4.000,00

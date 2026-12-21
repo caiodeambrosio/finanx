@@ -13,7 +13,6 @@ Como usuário, quero saber se, no ritmo atual, meus gastos avulsos vão fechar o
 
 ```gherkin
 Funcionalidade: Tendência do mês
-  Como usuário, quero saber se, no ritmo atual, meus gastos avulsos vão fechar o mês dentro ou fora do recomendado para corrigir o rumo a tempo.
 
   Contexto:
     Dado que o salário de dezembro de 2026 a março de 2027 é R$ 5.000,00

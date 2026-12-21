@@ -13,7 +13,6 @@ Como usuário, quero rever a explicação do método a qualquer momento para lem
 
 ```gherkin
 Funcionalidade: Rever o método
-  Como usuário, quero rever a explicação do método a qualquer momento para lembrar o que entra em cada categoria na hora de registrar um gasto.
 
   Cenário: Abrir a explicação
     Dado que estou autenticado

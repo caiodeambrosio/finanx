@@ -13,7 +13,6 @@ Como pessoa que quer usar o Finanx, quero criar uma conta com e-mail e senha par
 
 ```gherkin
 Funcionalidade: Criar a conta
-  Como pessoa que quer usar o Finanx, quero criar uma conta com e-mail e senha para guardar meus dados e acessá-los de qualquer aparelho.
 
   Cenário: Dados válidos
     Dado que estou na criação de conta

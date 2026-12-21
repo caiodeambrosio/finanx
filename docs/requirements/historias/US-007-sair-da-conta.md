@@ -13,7 +13,6 @@ Como usuário, quero sair da minha conta para que outra pessoa com o meu celular
 
 ```gherkin
 Funcionalidade: Sair da conta
-  Como usuário, quero sair da minha conta para que outra pessoa com o meu celular não veja meus dados.
 
   Cenário: Sair
     Dado que estou autenticado

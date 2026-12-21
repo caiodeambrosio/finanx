@@ -13,7 +13,6 @@ Como usuário, quero registrar um gasto na hora em que ele acontece para que o p
 
 ```gherkin
 Funcionalidade: Registrar um gasto
-  Como usuário, quero registrar um gasto na hora em que ele acontece para que o painel do mês mostre sempre a minha situação real.
 
   Contexto:
     Dado que o meu primeiro mês é dezembro de 2026

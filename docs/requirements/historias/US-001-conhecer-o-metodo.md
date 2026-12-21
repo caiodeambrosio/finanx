@@ -13,7 +13,6 @@ Como pessoa que acabou de instalar o app, quero entender o que ele faz e como el
 
 ```gherkin
 Funcionalidade: Boas-vindas
-  Como pessoa que acabou de instalar o app, quero entender o que ele faz e como ele divide o salário para decidir se ele serve para mim.
 
   Cenário: Primeiro acesso
     Dado que abro o app pela primeira vez neste aparelho

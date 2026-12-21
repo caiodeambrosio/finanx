@@ -13,7 +13,6 @@ Como usuário, quero alterar o salário de um mês para que os valores recomenda
 
 ```gherkin
 Funcionalidade: Alterar o salário de um mês
-  Como usuário, quero alterar o salário de um mês para que os valores recomendados acompanhem o que recebi de fato.
 
   Contexto:
     Dado que o meu primeiro mês é dezembro de 2026, com salário de R$ 5.000,00

@@ -13,7 +13,6 @@ Como usuário, quero copiar os gastos fixos e variáveis de um mês para um mês
 
 ```gherkin
 Funcionalidade: Replicar os gastos recorrentes
-  Como usuário, quero copiar os gastos fixos e variáveis de um mês para um mês futuro para não registrar as mesmas contas todo mês.
 
   Contexto:
     Dado que hoje é 10/01/2027

@@ -13,7 +13,6 @@ Como usuário recém-cadastrado, quero informar meu salário líquido e quanto j
 
 ```gherkin
 Funcionalidade: Salário e reserva atuais
-  Como usuário recém-cadastrado, quero informar meu salário líquido e quanto já tenho guardado para que o app calcule os valores recomendados e a situação da minha reserva.
 
   Cenário: Valores válidos
     Dado que criei a conta em 20/12/2026

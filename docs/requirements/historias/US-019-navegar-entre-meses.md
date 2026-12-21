@@ -13,7 +13,6 @@ Como usuário, quero alternar entre os meses no painel para ver a situação de 
 
 ```gherkin
 Funcionalidade: Navegar entre os meses
-  Como usuário, quero alternar entre os meses no painel para ver a situação de cada um, inclusive dos meses que estou planejando.
 
   Cenário: Primeiro acesso
     Dado que acabei de informar o salário e a reserva, em 20/12/2026

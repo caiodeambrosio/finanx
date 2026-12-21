@@ -13,7 +13,6 @@ Como usuário, quero ver quanto guardei no mês, comparado ao recomendado, e o m
 
 ```gherkin
 Funcionalidade: Aporte do mês e montante da reserva
-  Como usuário, quero ver quanto guardei no mês, comparado ao recomendado, e o montante da reserva, para saber se estou formando a reserva no ritmo do método.
 
   Contexto:
     Dado que hoje é 10/01/2027
