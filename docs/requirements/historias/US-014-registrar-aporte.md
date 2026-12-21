@@ -13,7 +13,6 @@ Como usuário, quero registrar quanto guardei na reserva no mês para comparar c
 
 ```gherkin
 Funcionalidade: Registrar um aporte
-  Como usuário, quero registrar quanto guardei na reserva no mês para comparar com o valor que o método recomenda guardar.
 
   Contexto:
     Dado que o salário de janeiro e de fevereiro de 2027 é R$ 5.000,00

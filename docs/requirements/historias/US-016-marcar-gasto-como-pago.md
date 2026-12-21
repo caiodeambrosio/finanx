@@ -13,7 +13,6 @@ Como usuário, quero marcar os gastos já pagos para conferir as contas do mês 
 
 ```gherkin
 Funcionalidade: Marcar um gasto como pago
-  Como usuário, quero marcar os gastos já pagos para conferir as contas do mês e separar os gastos avulsos feitos dos planejados.
 
   Contexto:
     Dado que hoje é 10/01/2027

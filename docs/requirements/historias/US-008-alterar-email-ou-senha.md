@@ -13,7 +13,6 @@ Como usuário, quero trocar o e-mail ou a senha da conta para mantê-la segura e
 
 ```gherkin
 Funcionalidade: Alterar o e-mail ou a senha
-  Como usuário, quero trocar o e-mail ou a senha da conta para mantê-la segura e com um e-mail que eu ainda uso.
 
   Cenário: Trocar a senha
     Dado que estou autenticado

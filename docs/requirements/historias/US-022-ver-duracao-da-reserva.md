@@ -13,7 +13,6 @@ Como usuário, quero saber por quantos meses a minha reserva pagaria os meus gas
 
 ```gherkin
 Funcionalidade: Duração da reserva
-  Como usuário, quero saber por quantos meses a minha reserva pagaria os meus gastos fixos para entender o quanto estou protegido numa emergência.
 
   Contexto:
     Dado que o meu primeiro mês é dezembro de 2026

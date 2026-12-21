@@ -13,7 +13,6 @@ Como usuário, quero ver quanto já gastei e quanto planejo gastar com avulsos n
 
 ```gherkin
 Funcionalidade: Gasto avulso comparado ao recomendado
-  Como usuário, quero ver quanto já gastei e quanto planejo gastar com avulsos no mês, comparado ao recomendado, para controlar os gastos que não se repetem.
 
   Contexto:
     Dado que o salário de janeiro de 2027 é R$ 5.000,00

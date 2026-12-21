@@ -13,7 +13,6 @@ Como usuário, quero registrar os gastos avulsos que ainda vou fazer, neste mês
 
 ```gherkin
 Funcionalidade: Planejar um gasto avulso
-  Como usuário, quero registrar os gastos avulsos que ainda vou fazer, neste mês ou nos próximos, para saber quanto ainda posso gastar até o fim do mês.
 
   Contexto:
     Dado que hoje é 10/01/2027

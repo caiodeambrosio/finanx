@@ -13,7 +13,6 @@ Como usuário, quero informar quanto tenho na reserva, olhando o saldo da aplica
 
 ```gherkin
 Funcionalidade: Informar o montante da reserva
-  Como usuário, quero informar quanto tenho na reserva, olhando o saldo da aplicação, para que a duração e a previsão da reserva usem o valor real.
 
   Contexto:
     Dado que hoje é 10/01/2027

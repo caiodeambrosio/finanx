@@ -13,7 +13,6 @@ Como usuário que esqueceu a senha, quero criar uma nova senha pelo meu e-mail p
 
 ```gherkin
 Funcionalidade: Recuperar a senha
-  Como usuário que esqueceu a senha, quero criar uma nova senha pelo meu e-mail para voltar a acessar meus dados.
 
   Cenário: Pedido de recuperação
     Quando peço a recuperação da senha para o e-mail "pessoa@exemplo.com"

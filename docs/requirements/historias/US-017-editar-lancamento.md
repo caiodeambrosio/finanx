@@ -13,7 +13,6 @@ Como usuário, quero corrigir um lançamento para que os indicadores fiquem cert
 
 ```gherkin
 Funcionalidade: Editar um lançamento
-  Como usuário, quero corrigir um lançamento para que os indicadores fiquem certos.
 
   Cenário: Alterar o valor
     Dado que "Mercado", R$ 800,00, está em Gastos Fixos de janeiro de 2027

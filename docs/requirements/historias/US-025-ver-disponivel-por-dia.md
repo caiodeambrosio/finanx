@@ -13,7 +13,6 @@ Como usuário, quero saber quanto ainda posso gastar por dia com avulsos até o 
 
 ```gherkin
 Funcionalidade: Disponível por dia
-  Como usuário, quero saber quanto ainda posso gastar por dia com avulsos até o fim do mês para decidir se posso fazer um gasto hoje.
 
   Contexto:
     Dado que o salário de dezembro de 2026 a março de 2027 é R$ 5.000,00

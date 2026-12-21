@@ -13,7 +13,6 @@ Como usuário, quero entrar na minha conta com e-mail e senha para ver meus dado
 
 ```gherkin
 Funcionalidade: Entrar na conta
-  Como usuário, quero entrar na minha conta com e-mail e senha para ver meus dados em qualquer aparelho.
 
   Cenário: E-mail e senha corretos
     Dado que tenho uma conta com o e-mail "pessoa@exemplo.com"

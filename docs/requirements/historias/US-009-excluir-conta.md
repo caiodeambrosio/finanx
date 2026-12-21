@@ -13,7 +13,6 @@ Como usuário, quero excluir minha conta e todos os meus dados para deixar de us
 
 ```gherkin
 Funcionalidade: Excluir a conta
-  Como usuário, quero excluir minha conta e todos os meus dados para deixar de usar o app sem que meus dados financeiros fiquem guardados.
 
   Cenário: Pedido de exclusão
     Dado que estou autenticado

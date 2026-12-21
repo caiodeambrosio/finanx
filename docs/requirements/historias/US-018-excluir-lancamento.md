@@ -13,7 +13,6 @@ Como usuário, quero excluir um lançamento registrado por engano, ou que não v
 
 ```gherkin
 Funcionalidade: Excluir um lançamento
-  Como usuário, quero excluir um lançamento registrado por engano, ou que não vai mais acontecer, para que ele deixe de contar nos indicadores.
 
   Cenário: Excluir um gasto
     Dado que "Lanchonete", R$ 25,00, está em Gastos Avulsos de janeiro de 2027

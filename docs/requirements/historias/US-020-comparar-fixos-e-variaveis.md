@@ -13,7 +13,6 @@ Como usuário, quero ver quanto gastei com gastos fixos e variáveis no mês, co
 
 ```gherkin
 Funcionalidade: Gastos fixos e variáveis comparados ao recomendado
-  Como usuário, quero ver quanto gastei com gastos fixos e variáveis no mês, comparado ao recomendado, para saber em qual categoria preciso ajustar.
 
   Contexto:
     Dado que o salário de janeiro de 2027 é R$ 5.000,00
