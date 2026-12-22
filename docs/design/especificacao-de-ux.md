@@ -1,10 +1,10 @@
 # Especificação de UX/UI
 
-- Versão: 0.1
+- Versão: 0.2
 - Data: 2026-12-21
 - Protótipo: ainda não criado
 
-Este documento é escrito ao longo da fase 3. Esta versão traz o contexto e os fluxos de usuário. As seções 3 a 6 (telas e navegação, design system, acessibilidade e validação) entram com as próximas tarefas da fase.
+Este documento é escrito ao longo da fase 3. Esta versão traz o contexto, os fluxos de usuário e as telas e a navegação. As seções 4 a 6 (design system, acessibilidade e validação) entram com as próximas tarefas da fase.
 
 ## 1. Contexto
 
@@ -98,11 +98,11 @@ flowchart TD
 
 ### Fluxo 3: Registrar um lançamento (US-011 a US-014 e US-029)
 
-Do botão Adicionar do painel ao lançamento salvo. O formulário é um só, e a categoria define os campos.
+Do botão Adicionar, no painel ou no detalhe da categoria, ao lançamento salvo. O formulário é um só, e a categoria define os campos.
 
 ```mermaid
 flowchart TD
-    painel(["Painel do mês"]) -- "Adicionar" --> novo["Novo lançamento, com a data sugerida"]
+    painel(["Painel do mês ou detalhe da categoria"]) -- "Adicionar" --> novo["Novo lançamento, com a data sugerida"]
     novo --> categoria{"Qual categoria?"}
     categoria -- "Gastos Fixos, Variáveis ou Avulsos" --> gasto("Informa a descrição e o valor")
     gasto --> parcelada{"Compra parcelada?"}
@@ -124,7 +124,8 @@ flowchart TD
 ```
 
 - **Caminho mais curto:** Adicionar, categoria, descrição, valor e Salvar. A data e a marcação de pago já vêm preenchidas, para o registro caber nos 15 segundos do RNF-01.
-- **Data sugerida:** hoje, no painel do mês atual, ou o dia 1º, no painel de outro mês.
+- **Data sugerida:** hoje, no mês atual, ou o dia 1º, em outro mês.
+- **Categoria:** já vem escolhida quando o formulário abre pelo detalhe da categoria ou por um convite ou aviso do painel (fluxo 4).
 - **Marcação de pago:** vem marcada se a data for hoje ou anterior, e desmarcada se for futura (RN-12). Um gasto avulso não pago é um gasto avulso planejado (RN-13).
 - **Compra parcelada:** o valor informado é o da parcela, e a parcela inicial vem preenchida com 1 (RN-11).
 - **Aporte e montante:** a descrição vem preenchida, e não há marcação de pago.
@@ -214,11 +215,107 @@ flowchart TD
 - **Salário:** a mudança vale para o mês selecionado e para os seguintes que não têm salário próprio (RN-06). Quem recebe o mesmo valor todo mês não precisa fazer nada.
 - **Montante:** o usuário consulta o saldo da aplicação e informa o valor. Enquanto não informa, o painel usa o da última atualização.
 
+## 3. Telas e navegação
+
+O app tem duas áreas. Antes de entrar na conta, as telas seguem uma sequência, sem barra de abas. Depois de entrar, uma barra de abas, na parte de baixo, leva às duas telas principais: o Painel do mês e a Conta.
+
+### Mapa de navegação
+
+```mermaid
+flowchart TD
+    abrir(["Abre o app"])
+
+    subgraph antes["Antes de entrar"]
+        boas["Boas-vindas"]
+        criar["Criar conta"]
+        entrar["Entrar"]
+        recuperar["Recuperar a senha"]
+        nova["Nova senha"]
+        inicial["Salário e reserva atuais"]
+    end
+
+    subgraph abaPainel["Aba Painel"]
+        painel["Painel do mês"]
+        metodo["Método"]
+        detalhe["Detalhe da categoria"]
+        lancamento["Lançamento: novo ou edição"]
+        salario["Editar o salário"]
+        replicar["Replicar"]
+    end
+
+    subgraph abaConta["Aba Conta"]
+        conta["Conta"]
+        email["Alterar o e-mail"]
+        senha["Alterar a senha"]
+        excluir["Excluir a conta"]
+    end
+
+    documentos["Política de Privacidade e Termos de Uso"]
+
+    abrir -- "Primeira vez no aparelho" --> boas
+    abrir -- "Sem sessão" --> entrar
+    abrir -- "Cadastro sem salário" --> inicial
+    abrir -- "Com sessão" --> painel
+    boas -- "Fim ou Pular" --> criar
+    criar -- "Já tenho conta" --> entrar
+    entrar -- "Criar conta" --> criar
+    criar -- "Documentos" --> documentos
+    criar -- "Conta criada" --> inicial
+    entrar -- "Esqueci a senha" --> recuperar
+    recuperar -. "Link recebido por e-mail" .-> nova
+    nova -- "Nova senha salva" --> entrar
+    entrar -- "Cadastro sem salário" --> inicial
+    entrar -- "Entrou" --> painel
+    inicial -- "Valores salvos" --> painel
+    painel -- "Ajuda" --> metodo
+    painel -- "Gastos Fixos, Variáveis ou Avulsos" --> detalhe
+    painel -- "Adicionar, convite, aviso ou item da reserva" --> lancamento
+    detalhe -- "Adicionar ou um gasto da lista" --> lancamento
+    painel -- "Salário do mês" --> salario
+    painel -- "Replicar" --> replicar
+    painel <-- "Barra de abas" --> conta
+    conta --> email
+    conta --> senha
+    conta -- "Documentos" --> documentos
+    conta -- "Sair" --> entrar
+    conta --> excluir
+    excluir -- "Conta excluída" --> boas
+```
+
+- O texto numa seta é o que o usuário toca, ou a situação que leva à tela.
+- As setas de volta (fechar, cancelar ou salvar) não aparecem: elas levam à tela anterior, a não ser onde os fluxos da seção 2 dizem outra coisa.
+- A linha tracejada passa por fora do app: o link de recuperação chega por e-mail.
+- A barra de abas aparece no Painel do mês, no Detalhe da categoria e na Conta. As outras telas da área logada abrem por cima dela.
+
+### Inventário de telas
+
+Toda tela que busca ou envia dados tem também os estados carregando, erro com a opção de tentar de novo e sem conexão. Eles não se repetem na tabela. A coluna do protótipo é preenchida na tarefa do protótipo.
+
+| Tela | Objetivo | Histórias | Estados previstos | Link no protótipo |
+| --- | --- | --- | --- | --- |
+| Boas-vindas | Apresentar os dois objetivos do app e o método, em dois passos | US-001 | Passo dos objetivos e passo do método | |
+| Criar conta | Criar a conta com e-mail e senha, com o aceite da Política de Privacidade e dos Termos de Uso | US-003 | Preenchendo, erro no campo, sem o aceite dos documentos, e-mail que já tem conta | |
+| Entrar | Entrar na conta com e-mail e senha | US-005 | Preenchendo, e-mail ou senha incorretos, tentativas bloqueadas | |
+| Recuperar a senha | Pedir o link para criar uma nova senha | US-006 | Preenchendo, instruções enviadas | |
+| Nova senha | Criar a nova senha, a partir do link recebido por e-mail | US-006 | Preenchendo, erro no campo, link expirado ou já usado | |
+| Salário e reserva atuais | Informar o salário do primeiro mês e quanto já está guardado | US-004 | Preenchendo, erro no campo | |
+| Painel do mês | Mostrar os indicadores do mês selecionado e levar às ações do mês | US-019 a US-026 | Mês atual, futuro ou que já terminou; mês sem lançamentos; recomendado ultrapassado; convites e avisos do fluxo 4; lista da reserva aberta | |
+| Método | Rever as quatro categorias, com os percentuais e os exemplos | US-002 | Um só, com o mesmo conteúdo do passo do método das boas-vindas | |
+| Detalhe da categoria | Mostrar o gasto do mês de uma categoria, o recomendado e a lista dos gastos | US-016, US-027 | Com gastos, com gastos não pagos, sem gastos | |
+| Lançamento | Registrar ou editar um lançamento, com os campos definidos pela categoria | US-011 a US-014, US-017, US-018, US-029 | Novo ou edição; gasto, compra parcelada, aporte ou montante; erro no campo; escolha entre só esta parcela ou esta e as seguintes; confirmação da exclusão | |
+| Editar o salário | Alterar o salário do mês selecionado | US-010 | Preenchendo, erro no campo | |
+| Replicar | Escolher o mês destino e confirmar o que será apagado e copiado | US-028 | Escolha do destino, confirmação, sem gastos para replicar | |
+| Conta | Reunir as opções da conta e os documentos | US-007 a US-009 | Padrão; aviso de mudanças não enviadas ao sair, se o uso sem internet entrar no MVP | |
+| Alterar o e-mail | Trocar o e-mail da conta, com a senha atual | US-008 | Preenchendo, senha atual incorreta, e-mail que não pode ser usado | |
+| Alterar a senha | Trocar a senha, com a senha atual | US-008 | Preenchendo, senha atual incorreta, erro no campo | |
+| Excluir a conta | Explicar o que será apagado e confirmar com a senha | US-009 | Explicação, senha incorreta | |
+| Política de Privacidade e Termos de Uso | Mostrar os documentos aceitos no cadastro | RNF-19 | Um para cada documento | |
+
 ## 7. Decisões e pendências
 
 ### Decisões do responsável pelo produto
 
-Decididas na validação de 2026-12-21, no desenho dos fluxos.
+Decididas na validação de 2026-12-21, no desenho dos fluxos e do mapa de navegação.
 
 | Tema | Decisão | Motivo | Onde está |
 | --- | --- | --- | --- |
@@ -226,19 +323,24 @@ Decididas na validação de 2026-12-21, no desenho dos fluxos.
 | Aportes e atualizações do montante | Aparecem numa lista no próprio painel, aberta ao tocar em Reserva Financeira | A Reserva Financeira não tem tela de detalhe (descrição inicial, item 13), e são poucos lançamentos por mês | Fluxos 4 e 5, US-017, US-021 |
 | Salário do mês | É mostrado e alterado no painel do mês | Fica claro qual mês está sendo alterado | Fluxo 6, US-010 |
 | Registro de um lançamento | Um formulário só, em que a categoria define os campos | Um toque a menos em cada gasto, por causa dos 15 segundos do RNF-01 | Fluxo 3 |
+| Navegação principal | Uma barra de abas, com Painel e Conta | A conta fica sempre à vista. A barra tira altura do painel, que ainda precisa mostrar os indicadores de avulsos sem rolar (RNF-02) | Seção 3 |
+| Explicação do método | Abre por um ícone de ajuda no painel do mês | Fica à mão de quem acompanha o mês, e fechar volta ao painel, como no cenário da US-002 | Seção 3, US-002 |
+| Adicionar no detalhe da categoria | O botão aparece também no detalhe, e o formulário abre com a categoria escolhida | Quem confere a lista registra a conta que falta sem voltar ao painel | Fluxo 3, seção 3, US-027 |
 
-### Comportamentos definidos nos fluxos
+### Comportamentos definidos nos fluxos e no mapa
 
-As histórias não diziam para onde o app vai em alguns pontos. Os fluxos definem que:
+As histórias não diziam para onde o app vai em alguns pontos. Os fluxos e o mapa definem que:
 
 - depois de salvar um lançamento com data em outro mês, o mês selecionado continua o mesmo, e o app avisa em que mês o lançamento entrou (fluxo 3);
 - a exclusão fica na tela de edição, e não na lista (fluxo 5);
 - quando a aba do mês selecionado deixa de existir, o app volta ao painel do mês atual (fluxo 5);
-- depois de replicar, o app abre o painel do mês destino (fluxo 6).
+- depois de replicar, o app abre o painel do mês destino (fluxo 6);
+- a barra de abas aparece no painel, no detalhe da categoria e na conta, e as outras telas da área logada abrem por cima dela (seção 3).
 
 ### Pendências
 
 - **Wireframes:** como o painel de um mês ainda sem contas mostra ao usuário que ele pode replicar o mês anterior.
+- **Wireframes:** o painel precisa mostrar o gasto avulso e o disponível por dia acima da barra de abas, sem rolar, num celular de 6,1 polegadas (RNF-02).
 - **Fase 4:** se o aviso de e-mail que já tem conta, no fluxo 1, é trocado por uma mensagem enviada ao e-mail (US-003).
 - **Fase 4:** onde abre o link de recuperação de senha do fluxo 2, no app ou no navegador.
 - **Fase 4:** o que muda nos fluxos sem conexão, se o uso sem internet entrar no MVP (RNF-05).
@@ -248,3 +350,4 @@ As histórias não diziam para onde o app vai em alguns pontos. Os fluxos define
 | Data | Versão | Descrição |
 | --- | --- | --- |
 | 2026-12-21 | 0.1 | Criação do documento, com o contexto e os fluxos de usuário |
+| 2026-12-21 | 0.2 | Mapa de navegação e inventário de telas. O botão Adicionar aparece também no detalhe da categoria (fluxo 3) |

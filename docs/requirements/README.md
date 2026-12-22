@@ -1,6 +1,6 @@
 # Especificação de Requisitos
 
-- Versão: 1.1
+- Versão: 1.2
 - Data: 2026-12-21
 
 Este é o índice da Especificação de Requisitos do Finanx. Ele lista os épicos e as histórias, com a prioridade de cada uma. O andamento das histórias fica no quadro de tarefas, e não aqui.
@@ -188,3 +188,4 @@ As métricas de sucesso da visão que dependem do app viraram requisitos não fu
 | 2026-12-20 | 0.1 | Criação do documento, para aprovação do responsável pelo produto |
 | 2026-12-20 | 1.0 | Propostas validadas pelo responsável pelo produto: o montante da reserva passa a ser informado pelo usuário, os resgates saem do MVP, a US-015 é descartada e a US-029 é criada. Aprovado pelo responsável pelo produto |
 | 2026-12-21 | 1.1 | Decisões do responsável pelo produto no desenho dos fluxos de usuário: o replicar aceita também o mês atual como destino (US-028), o salário é alterado no painel do mês (US-010), e os lançamentos da reserva aparecem numa lista no próprio painel (US-017 e US-021) |
+| 2026-12-21 | 1.2 | Decisões do responsável pelo produto no desenho do mapa de navegação: a explicação do método abre pelo painel do mês (US-002), e o detalhe da categoria tem o botão Adicionar (US-027) |

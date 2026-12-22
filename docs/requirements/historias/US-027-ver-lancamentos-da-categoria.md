@@ -41,8 +41,13 @@ Funcionalidade: Detalhe da categoria
     Quando abro o detalhe de Gastos Variáveis de janeiro
     Então vejo que não há gastos dessa categoria no mês
     E vejo a opção de registrar um
+
+  Cenário: Registrar a partir do detalhe
+    Quando toco em Adicionar no detalhe de Gastos Fixos de janeiro
+    Então abro o registro de um gasto, com a categoria Gastos Fixos já escolhida (US-011)
 ```
 
 ## Observações
 
 - O detalhe existe para Gastos Fixos, Gastos Variáveis e Gastos Avulsos. A Reserva Financeira não tem detalhe (descrição inicial, item 13).
+- O botão Adicionar no detalhe foi decidido na validação de 2026-12-21, na [especificação de UX/UI](../../design/especificacao-de-ux.md).

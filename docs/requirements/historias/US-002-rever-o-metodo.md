@@ -27,4 +27,4 @@ Funcionalidade: Rever o método
 
 ## Observações
 
-- O lugar de onde a explicação é aberta é definido na fase 3.
+- A explicação abre por um ícone de ajuda no painel do mês. Decidido na validação de 2026-12-21, na [especificação de UX/UI](../../design/especificacao-de-ux.md).
