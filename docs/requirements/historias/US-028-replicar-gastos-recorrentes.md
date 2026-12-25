@@ -54,6 +54,12 @@ Funcionalidade: Replicar os gastos recorrentes
     Quando, no painel de janeiro, peço para replicar para fevereiro de 2027 e confirmo
     Então fevereiro passa a ter "Aluguel", em 10/02/2027, e "Academia", em 28/02/2027, os dois não pagos
 
+  Cenário: Atalho no mês sem gastos fixos e variáveis
+    Dado que hoje é 01/02/2027 e fevereiro de 2027 não tem gastos fixos nem variáveis, além de parcelas
+    Quando abro o painel de fevereiro
+    Então vejo um atalho para replicar os gastos de janeiro
+    E, quando toco nele, vejo a confirmação da replicação de janeiro para fevereiro de 2027
+
   Cenário: Mês destino sem lançamentos
     Quando, no painel de janeiro, peço para replicar para abril de 2027 e confirmo
     Então abril passa a ter "Aluguel" e "Academia"
@@ -76,3 +82,4 @@ Funcionalidade: Replicar os gastos recorrentes
 - As parcelas não são copiadas nem apagadas porque já existem em cada mês da compra (RN-11). Copiá-las duplicaria a parcela no mês destino. Decidido na validação de 2026-12-20.
 - As cópias chegam não pagas, mesmo quando o destino é o mês atual, porque só o usuário sabe quais contas já pagou. Decidido na validação de 2026-12-20.
 - O destino pode ser o mês atual para quem abre o app no começo do mês, com o painel vazio, trazer as contas do mês anterior. Decidido na validação de 2026-12-21.
+- O atalho no painel do mês sem gastos fixos e variáveis foi decidido na validação de 2026-12-22, na [especificação de UX/UI](../../design/especificacao-de-ux.md).

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Editar o salário do mês, em uma folha sobre o painel</title>
+  <defs>
+    <pattern id="hachura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#FFFFFF"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#4A4A4A" stroke-width="2.4"/>
+    </pattern>
+  </defs>
+  <rect width="390" height="844" fill="#FFFFFF"/>
+  <text x="34" y="32" font-size="15" font-weight="600" fill="#1F1F1F">9:41</text>
+  <rect x="296" y="24" width="3" height="4" rx="1" fill="#1F1F1F"/>
+  <rect x="301" y="22" width="3" height="6" rx="1" fill="#1F1F1F"/>
+  <rect x="306" y="20" width="3" height="8" rx="1" fill="#1F1F1F"/>
+  <rect x="311" y="18" width="3" height="10" rx="1" fill="#1F1F1F"/>
+  <path d="M 322 22 q 7 -6 14 0 M 325 25 q 4 -3 8 0" fill="none" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="342" y="17" width="24" height="12" rx="3" fill="none" stroke="#1F1F1F" stroke-width="1.2"/>
+  <rect x="344" y="19" width="17" height="8" rx="1.5" fill="#1F1F1F"/>
+  <rect x="20" y="52" width="91.6" height="34" rx="17" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+  <text x="65.8" y="74" font-size="15" font-weight="400" fill="#1F1F1F" text-anchor="middle">dez 2026</text>
+  <rect x="119.6" y="52" width="96.4" height="34" rx="17" fill="#4A4A4A"/>
+  <text x="167.8" y="74" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">jan 2027</text>
+  <rect x="224" y="52" width="91.6" height="34" rx="17" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+  <text x="269.8" y="74" font-size="15" font-weight="400" fill="#1F1F1F" text-anchor="middle">mar 2027</text>
+  <circle cx="358" cy="69" r="13" fill="none" stroke="#1F1F1F" stroke-width="1.6"/>
+  <text x="358" y="74.5" font-size="16" font-weight="700" fill="#1F1F1F" text-anchor="middle">?</text>
+  <text x="20" y="124" font-size="15" font-weight="400" fill="#1F1F1F"><tspan font-size="15" font-weight="400" fill="#666666">Salário de janeiro: </tspan><tspan font-size="15" font-weight="600" fill="#1F1F1F">R$ 5.000,00</tspan></text>
+  <text x="370" y="124" font-size="15" font-weight="400" fill="#1F1F1F" text-anchor="end" text-decoration="underline">Alterar</text>
+  <rect x="16" y="146" width="358" height="282" rx="14" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+  <text x="32" y="176" font-size="17" font-weight="600" fill="#1F1F1F">Gastos Avulsos</text>
+  <path d="M 349 164 l 6 7 l -6 7" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="210" font-size="15" font-weight="400" fill="#1F1F1F"><tspan font-size="24" font-weight="700" fill="#1F1F1F">R$ 280,00</tspan><tspan font-size="15" font-weight="400" fill="#666666">  de R$ 500,00</tspan></text>
+  <rect x="32" y="226" width="326" height="12" rx="6" fill="#EEEEEE"/>
+  <rect x="32" y="226" width="97.8" height="12" fill="#4A4A4A"/>
+  <rect x="129.8" y="226" width="84.76" height="12" fill="url(#hachura)" stroke="#4A4A4A" stroke-width="1"/>
+  <rect x="32" y="226" width="326" height="12" rx="6" fill="none" stroke="#B3B3B3" stroke-width="1"/>
+  <rect x="32" y="252" width="12" height="12" rx="3" fill="#4A4A4A"/>
+  <text x="50" y="262" font-size="13" font-weight="400" fill="#1F1F1F">Feitos R$ 150,00</text>
+  <rect x="176.24" y="252" width="12" height="12" rx="3" fill="url(#hachura)" stroke="#4A4A4A" stroke-width="1"/>
+  <text x="194.24" y="262" font-size="13" font-weight="400" fill="#1F1F1F">Planejados R$ 130,00</text>
+  <line x1="32" y1="276" x2="358" y2="276" stroke="#EEEEEE" stroke-width="1.5"/>
+  <text x="32" y="302" font-size="13" font-weight="600" fill="#666666">Disponível por dia</text>
+  <text x="32" y="330" font-size="24" font-weight="700" fill="#1F1F1F">R$ 10,00</text>
+  <text x="212" y="302" font-size="13" font-weight="600" fill="#666666">Recomendado por dia</text>
+  <text x="212" y="330" font-size="17" font-weight="400" fill="#1F1F1F">R$ 16,13</text>
+  <line x1="32" y1="346" x2="358" y2="346" stroke="#EEEEEE" stroke-width="1.5"/>
+  <text x="32" y="370" font-size="13" font-weight="600" fill="#666666">Tendência do mês</text>
+  <text x="32" y="392" font-size="15" font-weight="600" fill="#1F1F1F">Tende a fechar fora: R$ 595,00</text>
+  <text x="32" y="412" font-size="13" font-weight="400" fill="#666666">R$ 95,00 acima do recomendado</text>
+  <rect x="16" y="440" width="358" height="114" rx="14" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+  <text x="32" y="470" font-size="17" font-weight="600" fill="#1F1F1F">Gastos Fixos</text>
+  <path d="M 349 458 l 6 7 l -6 7" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="502" font-size="15" font-weight="400" fill="#1F1F1F"><tspan font-size="20" font-weight="700" fill="#1F1F1F">R$ 2.300,00</tspan><tspan font-size="15" font-weight="400" fill="#666666">  de R$ 2.500,00</tspan></text>
+  <rect x="32" y="516" width="326" height="12" rx="6" fill="#EEEEEE"/>
+  <rect x="32" y="516" width="299.92" height="12" fill="#4A4A4A"/>
+  <rect x="32" y="516" width="326" height="12" rx="6" fill="none" stroke="#B3B3B3" stroke-width="1"/>
+  <text x="32" y="546" font-size="13" font-weight="400" fill="#666666">46% do salário · recomendado 50%</text>
+  <rect x="16" y="566" width="358" height="140" rx="14" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+  <text x="32" y="596" font-size="17" font-weight="600" fill="#1F1F1F">Gastos Variáveis</text>
+  <path d="M 349 584 l 6 7 l -6 7" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="628" font-size="15" font-weight="400" fill="#1F1F1F"><tspan font-size="20" font-weight="700" fill="#1F1F1F">R$ 900,00</tspan><tspan font-size="15" font-weight="400" fill="#666666">  de R$ 750,00</tspan></text>
+  <rect x="32" y="642" width="326" height="12" rx="6" fill="#EEEEEE"/>
+  <rect x="32" y="642" width="326" height="12" fill="#4A4A4A"/>
+  <rect x="32" y="642" width="326" height="12" rx="6" fill="none" stroke="#B3B3B3" stroke-width="1"/>
+  <line x1="303.667" y1="637" x2="303.667" y2="659" stroke="#1F1F1F" stroke-width="2.5"/>
+  <text x="32" y="672" font-size="13" font-weight="400" fill="#666666">18% do salário · recomendado 15%</text>
+  <path d="M 39 686 L 46 698.6 L 32 698.6 Z" fill="#1F1F1F" stroke="#1F1F1F" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="39" y="697.34" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle">!</text>
+  <text x="52" y="698" font-size="14" font-weight="600" fill="#1F1F1F">Ultrapassou o recomendado em R$ 150,00</text>
+  <rect x="16" y="718" width="358" height="146" rx="14" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+  <text x="32" y="748" font-size="17" font-weight="600" fill="#1F1F1F">Reserva Financeira</text>
+  <circle cx="342" cy="717" r="28" fill="#4A4A4A"/>
+  <line x1="342" y1="707" x2="342" y2="727" stroke="#FFFFFF" stroke-width="2.6"/>
+  <line x1="332" y1="717" x2="352" y2="717" stroke="#FFFFFF" stroke-width="2.6"/>
+  <rect x="0" y="761" width="390" height="83" fill="#FFFFFF"/>
+  <line x1="0" y1="761" x2="390" y2="761" stroke="#B3B3B3" stroke-width="1"/>
+  <rect x="87" y="779" width="5" height="8" rx="1" fill="#1F1F1F"/>
+  <rect x="95" y="773" width="5" height="14" rx="1" fill="#1F1F1F"/>
+  <rect x="103" y="776" width="5" height="11" rx="1" fill="#1F1F1F"/>
+  <text x="97" y="804" font-size="11" font-weight="600" fill="#1F1F1F" text-anchor="middle">Painel</text>
+  <circle cx="293" cy="775" r="5" fill="none" stroke="#666666" stroke-width="1.8"/>
+  <path d="M 284 788 q 9 -11 18 0" fill="none" stroke="#666666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="293" y="804" font-size="11" font-weight="400" fill="#666666" text-anchor="middle">Conta</text>
+  <rect x="128" y="831" width="134" height="5" rx="2.5" fill="#1F1F1F"/>
+  <rect x="0" y="0" width="390" height="844" fill="#000000" fill-opacity="0.38"/>
+  <rect x="0" y="456" width="390" height="408" rx="16" fill="#FFFFFF"/>
+  <rect x="175" y="464" width="40" height="5" rx="2.5" fill="#D4D4D4"/>
+  <text x="20" y="506" font-size="22" font-weight="700" fill="#1F1F1F">Salário de janeiro de 2027</text>
+  <text x="20" y="539" font-size="13" font-weight="600" fill="#666666">Salário líquido</text>
+  <rect x="20" y="546" width="350" height="48" rx="10" fill="#FFFFFF" stroke="#B3B3B3" stroke-width="1"/>
+  <text x="34" y="576" font-size="17" font-weight="400" fill="#1F1F1F">R$ 5.000,00</text>
+  <text x="20" y="614" font-size="13" font-weight="400" fill="#666666">Vale também para os meses seguintes que não têm</text>
+  <text x="20" y="632" font-size="13" font-weight="400" fill="#666666">salário próprio.</text>
+  <rect x="20" y="660" width="350" height="50" rx="12" fill="#4A4A4A"/>
+  <text x="195" y="691" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">Salvar</text>
+  <text x="195" y="740" font-size="16" font-weight="400" fill="#1F1F1F" text-anchor="middle" text-decoration="underline">Cancelar</text>
+  <rect x="128" y="831" width="134" height="5" rx="2.5" fill="#1F1F1F"/>
+</svg>
