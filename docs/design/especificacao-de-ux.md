@@ -1,10 +1,10 @@
 # Especificação de UX/UI
 
-- Versão: 0.3
-- Data: 2026-12-24
-- Protótipo: ainda não criado
+- Versão: 0.4
+- Data: 2026-12-25
+- Protótipo: HTML, CSS e JavaScript no repositório, publicados no GitHub Pages, em <https://caiodeambrosio.github.io/finanx/design/prototipo/>
 
-Este documento é escrito ao longo da fase 3. Esta versão traz o contexto, os fluxos de usuário, as telas e a navegação e os wireframes. As seções 4 a 6 (design system, acessibilidade e validação) entram com as próximas tarefas da fase.
+Este documento é escrito ao longo da fase 3. Esta versão traz o contexto, os fluxos de usuário, as telas e a navegação, os wireframes e o protótipo navegável. As seções 4 a 6 (design system, acessibilidade e validação) entram com as próximas tarefas da fase.
 
 ## 1. Contexto
 
@@ -291,44 +291,55 @@ flowchart TD
 
 ### Inventário de telas
 
-Toda tela que busca ou envia dados tem também os estados carregando, erro com a opção de tentar de novo e sem conexão. Eles não se repetem na tabela. A coluna do protótipo é preenchida na tarefa do protótipo.
+Toda tela que busca ou envia dados tem também os estados carregando, erro com a opção de tentar de novo e sem conexão. Eles não se repetem na tabela. O link do protótipo abre a tela já no cenário que a mostra.
 
 | Tela | Objetivo | Histórias | Estados previstos | Link no protótipo |
 | --- | --- | --- | --- | --- |
-| Boas-vindas | Apresentar os dois objetivos do app e o método, em dois passos | US-001 | Passo dos objetivos e passo do método | |
-| Criar conta | Criar a conta com e-mail e senha, com o aceite da Política de Privacidade e dos Termos de Uso | US-003 | Preenchendo, erro no campo, sem o aceite dos documentos, e-mail que já tem conta | |
-| Entrar | Entrar na conta com e-mail e senha | US-005 | Preenchendo, e-mail ou senha incorretos, tentativas bloqueadas | |
-| Recuperar a senha | Pedir o link para criar uma nova senha | US-006 | Preenchendo, instruções enviadas | |
-| Nova senha | Criar a nova senha, a partir do link recebido por e-mail | US-006 | Preenchendo, erro no campo, link expirado ou já usado | |
-| Salário e reserva atuais | Informar o salário do primeiro mês e quanto já está guardado | US-004 | Preenchendo, erro no campo | |
-| Painel do mês | Mostrar os indicadores do mês selecionado e levar às ações do mês | US-019 a US-026 | Mês atual, futuro ou que já terminou; mês sem lançamentos; recomendado ultrapassado; convites e avisos do fluxo 4; lista da reserva aberta | |
-| Método | Rever as quatro categorias, com os percentuais e os exemplos | US-002 | Um só, com o mesmo conteúdo do passo do método das boas-vindas | |
-| Detalhe da categoria | Mostrar o gasto do mês de uma categoria, o recomendado e a lista dos gastos | US-016, US-027 | Com gastos, com gastos não pagos, sem gastos | |
-| Lançamento | Registrar ou editar um lançamento, com os campos definidos pela categoria | US-011 a US-014, US-017, US-018, US-029 | Novo ou edição; gasto, compra parcelada, aporte ou montante; erro no campo; escolha entre só esta parcela ou esta e as seguintes; confirmação da exclusão | |
-| Editar o salário | Alterar o salário do mês selecionado | US-010 | Preenchendo, erro no campo | |
-| Replicar | Escolher o mês destino e confirmar o que será apagado e copiado | US-028 | Escolha do destino, confirmação, sem gastos para replicar | |
-| Conta | Reunir as opções da conta e os documentos | US-007 a US-009 | Padrão; aviso de mudanças não enviadas ao sair, se o uso sem internet entrar no MVP | |
-| Alterar o e-mail | Trocar o e-mail da conta, com a senha atual | US-008 | Preenchendo, senha atual incorreta, e-mail que não pode ser usado | |
-| Alterar a senha | Trocar a senha, com a senha atual | US-008 | Preenchendo, senha atual incorreta, erro no campo | |
-| Excluir a conta | Explicar o que será apagado e confirmar com a senha | US-009 | Explicação, senha incorreta | |
-| Política de Privacidade e Termos de Uso | Mostrar os documentos aceitos no cadastro | RNF-19 | Um para cada documento | |
+| Boas-vindas | Apresentar os dois objetivos do app e o método, em dois passos | US-001 | Passo dos objetivos e passo do método | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/boas-vindas/1?cenario=primeiro-acesso) |
+| Criar conta | Criar a conta com e-mail e senha, com o aceite da Política de Privacidade e dos Termos de Uso | US-003 | Preenchendo, erro no campo, sem o aceite dos documentos, e-mail que já tem conta | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/criar-conta?cenario=primeiro-acesso) |
+| Entrar | Entrar na conta com e-mail e senha | US-005 | Preenchendo, e-mail ou senha incorretos, tentativas bloqueadas | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/entrar?cenario=primeiro-acesso) |
+| Recuperar a senha | Pedir o link para criar uma nova senha | US-006 | Preenchendo, instruções enviadas | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/recuperar-senha?cenario=primeiro-acesso) |
+| Nova senha | Criar a nova senha, a partir do link recebido por e-mail | US-006 | Preenchendo, erro no campo, link expirado ou já usado | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/nova-senha?cenario=primeiro-acesso) |
+| Salário e reserva atuais | Informar o salário do primeiro mês e quanto já está guardado | US-004 | Preenchendo, erro no campo | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/salario-e-reserva?cenario=cadastro) |
+| Painel do mês | Mostrar os indicadores do mês selecionado e levar às ações do mês | US-019 a US-026 | Mês atual, futuro ou que já terminou; mês sem lançamentos; recomendado ultrapassado; convites e avisos do fluxo 4; lista da reserva aberta | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/painel/2027-01?cenario=meio-do-mes) |
+| Método | Rever as quatro categorias, com os percentuais e os exemplos | US-002 | Um só, com o mesmo conteúdo do passo do método das boas-vindas | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/metodo?cenario=meio-do-mes) |
+| Detalhe da categoria | Mostrar o gasto do mês de uma categoria, o recomendado e a lista dos gastos | US-016, US-027 | Com gastos, com gastos não pagos, sem gastos | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/detalhe/fixos/2027-01?cenario=meio-do-mes) |
+| Lançamento | Registrar ou editar um lançamento, com os campos definidos pela categoria | US-011 a US-014, US-017, US-018, US-029 | Novo ou edição; gasto, compra parcelada, aporte ou montante; erro no campo; escolha entre só esta parcela ou esta e as seguintes; confirmação da exclusão | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/lancamento/novo?mes=2027-01&cenario=meio-do-mes) |
+| Editar o salário | Alterar o salário do mês selecionado | US-010 | Preenchendo, erro no campo | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/painel/2027-01?abrir=salario&cenario=meio-do-mes) |
+| Replicar | Escolher o mês destino e confirmar o que será apagado e copiado | US-028 | Escolha do destino, confirmação, sem gastos para replicar | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/painel/2027-01?abrir=replicar&cenario=meio-do-mes) |
+| Conta | Reunir as opções da conta e os documentos | US-007 a US-009 | Padrão; aviso de mudanças não enviadas ao sair, se o uso sem internet entrar no MVP | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/conta?cenario=meio-do-mes) |
+| Alterar o e-mail | Trocar o e-mail da conta, com a senha atual | US-008 | Preenchendo, senha atual incorreta, e-mail que não pode ser usado | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/conta/email?cenario=meio-do-mes) |
+| Alterar a senha | Trocar a senha, com a senha atual | US-008 | Preenchendo, senha atual incorreta, erro no campo | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/conta/senha?cenario=meio-do-mes) |
+| Excluir a conta | Explicar o que será apagado e confirmar com a senha | US-009 | Explicação, senha incorreta | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/conta/excluir?cenario=meio-do-mes) |
+| Política de Privacidade e Termos de Uso | Mostrar os documentos aceitos no cadastro | RNF-19 | Um para cada documento | [Abrir](https://caiodeambrosio.github.io/finanx/design/prototipo/#/documentos/privacidade) |
 
 ### Wireframes
 
 Os wireframes estão na pasta [`wireframes/`](wireframes/README.md): 28 telas em SVG, uma para cada tela do inventário e para cada estado que muda a estrutura, como os do painel. São telas em tons de cinza, no tamanho de um celular de 6,1 polegadas (390 × 844 pt), para discutir a estrutura. Cores, tipografia e textos definitivos ficam para o protótipo e o design system.
 
-- **Ferramenta:** SVG no próprio repositório, para os wireframes passarem pela mesma revisão dos documentos. O protótipo navegável usa outra ferramenta, escolhida na tarefa do protótipo.
+- **Ferramenta:** SVG no próprio repositório, para os wireframes passarem pela mesma revisão dos documentos.
 - **Painel:** os cartões seguem a ordem Gastos Avulsos, Gastos Fixos, Gastos Variáveis e Reserva Financeira, e o botão Replicar fica no fim. O cartão de Gastos Avulsos termina a 428 pt do topo no mês atual, e a 548 pt no mês ainda sem contas, antes do limite de 761 pt que a barra de abas deixa livre (RNF-02).
 - **Valor ultrapassado nos avulsos:** aparece uma vez, no aviso junto da barra. Num mês que já terminou ou num mês futuro, a projeção é o próprio gasto do mês (RN-16), e a tendência diz só se o mês fecha dentro ou fora do recomendado, sem repetir o valor ultrapassado.
 - **Adicionar:** um botão flutuante, no canto de baixo, acima da barra de abas, no painel e no detalhe da categoria.
 - **Formulário de lançamento:** abre com o valor em foco e o teclado numérico. A categoria vem logo abaixo, e a data e a marcação de pago já vêm preenchidas (RNF-01).
 - **Valores:** fictícios, tirados dos exemplos das regras de negócio.
 
+### Protótipo
+
+O protótipo navegável está em <https://caiodeambrosio.github.io/finanx/design/prototipo/>, e o código, na pasta [`prototipo/`](prototipo/README.md). Ele tem todas as telas do inventário, com cores, tipografia, os textos das telas e a ilustração das boas-vindas, e segue a estrutura dos wireframes. Os indicadores são calculados pelas regras de negócio, e os números batem com os exemplos das histórias.
+
+- **Ferramenta:** HTML, CSS e JavaScript no próprio repositório, sem dependências, publicados no GitHub Pages a partir da pasta `docs/` da `main`. O arquivo `docs/.nojekyll` faz o GitHub servir os arquivos como estão. O guia prevê o protótipo fora do repositório. Aqui ele fica no repositório, como os wireframes, para passar pela mesma revisão dos documentos e abrir no celular por um link.
+- **Como usar:** no computador, o protótipo aparece numa moldura de celular de 6,1 polegadas, com um painel ao lado para trocar de cenário e abrir cada tela. No celular, ele ocupa a tela toda. A coluna "Link no protótipo" do inventário abre cada tela já no cenário que a mostra.
+- **Cenários:** são quatro, com os dados fictícios dos exemplos das regras de negócio: 10 de janeiro de 2027, no meio do mês; 1º de fevereiro de 2027, na virada do mês; o primeiro acesso, sem conta; e o cadastro interrompido antes do salário. As mudanças ficam só na aba do navegador.
+- **Identidade visual:** só o modo claro, com a cor principal azul-petróleo e a fonte do sistema (SF Pro no iOS e Roboto no Android). Os textos têm contraste de pelo menos 4,5:1 com o fundo, e as barras, de pelo menos 3:1. Os tokens e os componentes entram na seção 4, com o design system.
+- **Respostas simuladas:** o protótipo não tem servidor. Qualquer senha com 8 caracteres ou mais é aceita como a certa, e uma mais curta simula a senha errada. O e-mail pessoa@exemplo.com simula a conta que já existe, e outra@exemplo.com, o e-mail que não pode ser usado na troca. O link de recuperação da senha abre pelo painel de revisão.
+- **Tela sem rolar (RNF-02):** o cartão de Gastos Avulsos termina a 464 pt do topo no mês atual, e a 595 pt no mês ainda sem contas, antes do limite de 761 pt.
+
 ## 7. Decisões e pendências
 
 ### Decisões do responsável pelo produto
 
-Decididas nas validações de 2026-12-21, no desenho dos fluxos e do mapa de navegação, e de 2026-12-22 e 2026-12-24, nos wireframes.
+Decididas nas validações de 2026-12-21, no desenho dos fluxos e do mapa de navegação, de 2026-12-22 e 2026-12-24, nos wireframes, e de 2026-12-25, no protótipo.
 
 | Tema | Decisão | Motivo | Onde está |
 | --- | --- | --- | --- |
@@ -344,6 +355,13 @@ Decididas nas validações de 2026-12-21, no desenho dos fluxos e do mapa de nav
 | Botão Adicionar | Botão flutuante, no painel e no detalhe da categoria | Aparece só onde se registra e fica ao alcance do polegar | Wireframes |
 | Botão Replicar | No fim do painel, com texto | É usado uma vez por mês e apaga dados: não precisa disputar espaço com os indicadores | Wireframes |
 | Valor ultrapassado nos avulsos | Aparece só no aviso junto da barra. A tendência não o repete quando a projeção é o próprio gasto do mês | A mesma informação aparecia duas vezes no cartão, de formas diferentes | Wireframes |
+| Ferramenta do protótipo | HTML, CSS e JavaScript no repositório, publicados no GitHub Pages a partir da pasta `docs/` | Passa pela mesma revisão dos documentos, abre no celular por um link e não antecipa a escolha da stack, que é da fase 4 | Seção 3 |
+| Acabamento do protótipo | Alta fidelidade, com cores, tipografia e os textos das telas | Quem não é técnico avalia melhor uma tela que já parece o app. Os tokens do design system saem do protótipo validado | Seção 3 |
+| Cor principal | Azul-petróleo | Não se confunde com o verde de "dentro do recomendado" nem com o vermelho e o âmbar dos avisos, que são a informação central do painel | Seção 3 |
+| Modo escuro | O protótipo e o MVP têm só o modo claro | Nenhum requisito pede o modo escuro, e ele pode entrar depois do MVP sem mudar a estrutura das telas | Seção 3 |
+| Fonte | A fonte do sistema: SF Pro no iOS e Roboto no Android | O app parece nativo em cada plataforma, acompanha o tamanho de fonte escolhido no sistema (RNF-15) e não exige licença | Seção 3 |
+| Mensagem de confirmação | Uma mensagem curta, na parte de baixo da tela, depois de salvar, excluir ou replicar | O usuário tem certeza de que a ação deu certo, e o leitor de tela anuncia a mensagem | Protótipo |
+| Situação dos gastos avulsos | A lista mostra "Feito" ou "Planejado", no lugar de "Pago" ou "Não pago" | Usa os termos do glossário e do cartão do painel, que separam o que foi gasto do que ainda vai ser (RN-13) | Protótipo |
 
 ### Comportamentos definidos nos fluxos, no mapa e nos wireframes
 
@@ -358,7 +376,6 @@ As histórias não diziam para onde o app vai em alguns pontos. Os fluxos, o map
 
 ### Pendências
 
-- **Protótipo:** os textos e as ilustrações definitivos das boas-vindas (US-001) e os textos das demais telas.
 - **Fase 4:** se o aviso de e-mail que já tem conta, no fluxo 1, é trocado por uma mensagem enviada ao e-mail (US-003).
 - **Fase 4:** onde abre o link de recuperação de senha do fluxo 2, no app ou no navegador.
 - **Fase 4:** o que muda nos fluxos sem conexão, se o uso sem internet entrar no MVP (RNF-05).
@@ -370,3 +387,4 @@ As histórias não diziam para onde o app vai em alguns pontos. Os fluxos, o map
 | 2026-12-21 | 0.1 | Criação do documento, com o contexto e os fluxos de usuário |
 | 2026-12-21 | 0.2 | Mapa de navegação e inventário de telas. O botão Adicionar aparece também no detalhe da categoria (fluxo 3) |
 | 2026-12-24 | 0.3 | Wireframes. O fluxo 6 ganha o atalho para replicar o mês anterior |
+| 2026-12-25 | 0.4 | Protótipo navegável, com a ferramenta, o link e um link por tela no inventário |
