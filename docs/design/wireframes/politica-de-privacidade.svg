@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844" role="img" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Política de Privacidade, aberta pela Conta. Os Termos de Uso seguem o mesmo modelo</title>
+  <defs>
+    <pattern id="hachura" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#FFFFFF"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#4A4A4A" stroke-width="2.4"/>
+    </pattern>
+  </defs>
+  <rect width="390" height="844" fill="#FFFFFF"/>
+  <text x="34" y="32" font-size="15" font-weight="600" fill="#1F1F1F">9:41</text>
+  <rect x="296" y="24" width="3" height="4" rx="1" fill="#1F1F1F"/>
+  <rect x="301" y="22" width="3" height="6" rx="1" fill="#1F1F1F"/>
+  <rect x="306" y="20" width="3" height="8" rx="1" fill="#1F1F1F"/>
+  <rect x="311" y="18" width="3" height="10" rx="1" fill="#1F1F1F"/>
+  <path d="M 322 22 q 7 -6 14 0 M 325 25 q 4 -3 8 0" fill="none" stroke="#1F1F1F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="342" y="17" width="24" height="12" rx="3" fill="none" stroke="#1F1F1F" stroke-width="1.2"/>
+  <rect x="344" y="19" width="17" height="8" rx="1.5" fill="#1F1F1F"/>
+  <path d="M 30 59 l -8 8 l 8 8" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="38" y="72" font-size="17" font-weight="400" fill="#1F1F1F">Conta</text>
+  <text x="20" y="140" font-size="28" font-weight="700" fill="#1F1F1F">Política de Privacidade</text>
+  <text x="20" y="168" font-size="14" font-weight="400" fill="#666666">Versão e data de publicação</text>
+  <rect x="20" y="196" width="180" height="14" rx="4" fill="#D4D4D4"/>
+  <rect x="20" y="226" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="250" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="274" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="298" width="240" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="322" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="346" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="370" width="180" height="14" rx="4" fill="#D4D4D4"/>
+  <rect x="20" y="400" width="240" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="424" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="448" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="472" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="496" width="240" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="520" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <rect x="20" y="544" width="350" height="10" rx="4" fill="#EEEEEE"/>
+  <text x="195" y="588" font-size="13" font-weight="400" fill="#666666" text-anchor="middle">(o texto completo vem da fase 12)</text>
+  <rect x="128" y="831" width="134" height="5" rx="2.5" fill="#1F1F1F"/>
+</svg>

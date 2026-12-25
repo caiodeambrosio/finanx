@@ -1,10 +1,10 @@
 # Especificação de UX/UI
 
-- Versão: 0.2
-- Data: 2026-12-21
+- Versão: 0.3
+- Data: 2026-12-24
 - Protótipo: ainda não criado
 
-Este documento é escrito ao longo da fase 3. Esta versão traz o contexto, os fluxos de usuário e as telas e a navegação. As seções 4 a 6 (design system, acessibilidade e validação) entram com as próximas tarefas da fase.
+Este documento é escrito ao longo da fase 3. Esta versão traz o contexto, os fluxos de usuário, as telas e a navegação e os wireframes. As seções 4 a 6 (design system, acessibilidade e validação) entram com as próximas tarefas da fase.
 
 ## 1. Contexto
 
@@ -195,12 +195,13 @@ Do primeiro acesso num mês novo ao painel com as contas, o salário e o montant
 flowchart TD
     inicio(["Abre o app num mês novo"]) --> painel["Painel do mês atual, ainda sem as contas do mês"]
     painel -- "Aba do mês anterior" --> anterior["Painel do mês anterior"]
+    painel -- "Atalho: replicar o mês anterior" --> confirmar
     anterior -- "Replicar" --> recorrentes{"Há gastos fixos ou variáveis, além de parcelas?"}
     recorrentes -- "Não" --> nada["Avisa que não há gastos para replicar"]
     nada --> anterior
     recorrentes -- "Sim" --> destino("Escolhe o mês destino: o atual ou um futuro")
     destino --> confirmar["Confirmação: quantos gastos serão apagados e quantos serão copiados"]
-    confirmar -- "Cancelar" --> anterior
+    confirmar -- "Cancelar" --> volta(["Volta à tela de origem, sem mudanças"])
     confirmar -- "Replicar" --> fim(["Painel do mês atualizado"])
     painel -- "Salário do mês" --> salario["Editar o salário do mês"]
     salario -- "Salvar" --> valido{"Valor válido?"}
@@ -212,6 +213,7 @@ flowchart TD
 ```
 
 - **Replicar:** o app abre o painel do mês destino, para o usuário ajustar os valores que mudaram. As cópias chegam não pagas, e as parcelas não são copiadas nem apagadas (RN-24). Quem prefere se adiantar replica antes da virada, para um mês futuro.
+- **Atalho:** o painel do mês atual ou de um mês futuro que ainda não tem gastos fixos nem variáveis, além de parcelas, mostra no topo um atalho para replicar o mês anterior, se ele tiver esses gastos. O atalho vai direto à confirmação, com a origem e o destino já escolhidos (US-028).
 - **Salário:** a mudança vale para o mês selecionado e para os seguintes que não têm salário próprio (RN-06). Quem recebe o mesmo valor todo mês não precisa fazer nada.
 - **Montante:** o usuário consulta o saldo da aplicação e informa o valor. Enquanto não informa, o painel usa o da última atualização.
 
@@ -311,11 +313,22 @@ Toda tela que busca ou envia dados tem também os estados carregando, erro com a
 | Excluir a conta | Explicar o que será apagado e confirmar com a senha | US-009 | Explicação, senha incorreta | |
 | Política de Privacidade e Termos de Uso | Mostrar os documentos aceitos no cadastro | RNF-19 | Um para cada documento | |
 
+### Wireframes
+
+Os wireframes estão na pasta [`wireframes/`](wireframes/README.md): 28 telas em SVG, uma para cada tela do inventário e para cada estado que muda a estrutura, como os do painel. São telas em tons de cinza, no tamanho de um celular de 6,1 polegadas (390 × 844 pt), para discutir a estrutura. Cores, tipografia e textos definitivos ficam para o protótipo e o design system.
+
+- **Ferramenta:** SVG no próprio repositório, para os wireframes passarem pela mesma revisão dos documentos. O protótipo navegável usa outra ferramenta, escolhida na tarefa do protótipo.
+- **Painel:** os cartões seguem a ordem Gastos Avulsos, Gastos Fixos, Gastos Variáveis e Reserva Financeira, e o botão Replicar fica no fim. O cartão de Gastos Avulsos termina a 428 pt do topo no mês atual, e a 548 pt no mês ainda sem contas, antes do limite de 761 pt que a barra de abas deixa livre (RNF-02).
+- **Valor ultrapassado nos avulsos:** aparece uma vez, no aviso junto da barra. Num mês que já terminou ou num mês futuro, a projeção é o próprio gasto do mês (RN-16), e a tendência diz só se o mês fecha dentro ou fora do recomendado, sem repetir o valor ultrapassado.
+- **Adicionar:** um botão flutuante, no canto de baixo, acima da barra de abas, no painel e no detalhe da categoria.
+- **Formulário de lançamento:** abre com o valor em foco e o teclado numérico. A categoria vem logo abaixo, e a data e a marcação de pago já vêm preenchidas (RNF-01).
+- **Valores:** fictícios, tirados dos exemplos das regras de negócio.
+
 ## 7. Decisões e pendências
 
 ### Decisões do responsável pelo produto
 
-Decididas na validação de 2026-12-21, no desenho dos fluxos e do mapa de navegação.
+Decididas nas validações de 2026-12-21, no desenho dos fluxos e do mapa de navegação, e de 2026-12-22 e 2026-12-24, nos wireframes.
 
 | Tema | Decisão | Motivo | Onde está |
 | --- | --- | --- | --- |
@@ -326,21 +339,26 @@ Decididas na validação de 2026-12-21, no desenho dos fluxos e do mapa de naveg
 | Navegação principal | Uma barra de abas, com Painel e Conta | A conta fica sempre à vista. A barra tira altura do painel, que ainda precisa mostrar os indicadores de avulsos sem rolar (RNF-02) | Seção 3 |
 | Explicação do método | Abre por um ícone de ajuda no painel do mês | Fica à mão de quem acompanha o mês, e fechar volta ao painel, como no cenário da US-002 | Seção 3, US-002 |
 | Adicionar no detalhe da categoria | O botão aparece também no detalhe, e o formulário abre com a categoria escolhida | Quem confere a lista registra a conta que falta sem voltar ao painel | Fluxo 3, seção 3, US-027 |
+| Ordem do painel | Gastos Avulsos, Gastos Fixos, Gastos Variáveis e Reserva Financeira | A resposta para "posso gastar isso hoje?" fica no topo, com folga para o RNF-02 mesmo com uma fonte maior | Wireframes |
+| Mês ainda sem contas | Um cartão no topo do painel, com um atalho para replicar o mês anterior | O usuário traz as contas do mês sem precisar saber que o replicar parte do mês anterior | Fluxo 6, wireframes, US-028 |
+| Botão Adicionar | Botão flutuante, no painel e no detalhe da categoria | Aparece só onde se registra e fica ao alcance do polegar | Wireframes |
+| Botão Replicar | No fim do painel, com texto | É usado uma vez por mês e apaga dados: não precisa disputar espaço com os indicadores | Wireframes |
+| Valor ultrapassado nos avulsos | Aparece só no aviso junto da barra. A tendência não o repete quando a projeção é o próprio gasto do mês | A mesma informação aparecia duas vezes no cartão, de formas diferentes | Wireframes |
 
-### Comportamentos definidos nos fluxos e no mapa
+### Comportamentos definidos nos fluxos, no mapa e nos wireframes
 
-As histórias não diziam para onde o app vai em alguns pontos. Os fluxos e o mapa definem que:
+As histórias não diziam para onde o app vai em alguns pontos. Os fluxos, o mapa e os wireframes definem que:
 
 - depois de salvar um lançamento com data em outro mês, o mês selecionado continua o mesmo, e o app avisa em que mês o lançamento entrou (fluxo 3);
 - a exclusão fica na tela de edição, e não na lista (fluxo 5);
 - quando a aba do mês selecionado deixa de existir, o app volta ao painel do mês atual (fluxo 5);
 - depois de replicar, o app abre o painel do mês destino (fluxo 6);
-- a barra de abas aparece no painel, no detalhe da categoria e na conta, e as outras telas da área logada abrem por cima dela (seção 3).
+- a barra de abas aparece no painel, no detalhe da categoria e na conta, e as outras telas da área logada abrem por cima dela (seção 3);
+- o formulário de lançamento abre com o valor em foco e o teclado numérico (wireframes).
 
 ### Pendências
 
-- **Wireframes:** como o painel de um mês ainda sem contas mostra ao usuário que ele pode replicar o mês anterior.
-- **Wireframes:** o painel precisa mostrar o gasto avulso e o disponível por dia acima da barra de abas, sem rolar, num celular de 6,1 polegadas (RNF-02).
+- **Protótipo:** os textos e as ilustrações definitivos das boas-vindas (US-001) e os textos das demais telas.
 - **Fase 4:** se o aviso de e-mail que já tem conta, no fluxo 1, é trocado por uma mensagem enviada ao e-mail (US-003).
 - **Fase 4:** onde abre o link de recuperação de senha do fluxo 2, no app ou no navegador.
 - **Fase 4:** o que muda nos fluxos sem conexão, se o uso sem internet entrar no MVP (RNF-05).
@@ -351,3 +369,4 @@ As histórias não diziam para onde o app vai em alguns pontos. Os fluxos e o ma
 | --- | --- | --- |
 | 2026-12-21 | 0.1 | Criação do documento, com o contexto e os fluxos de usuário |
 | 2026-12-21 | 0.2 | Mapa de navegação e inventário de telas. O botão Adicionar aparece também no detalhe da categoria (fluxo 3) |
+| 2026-12-24 | 0.3 | Wireframes. O fluxo 6 ganha o atalho para replicar o mês anterior |
