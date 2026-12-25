@@ -25,6 +25,7 @@ A definir na fase 6.
 - Especificação de Requisitos (histórias, regras de negócio e requisitos não funcionais): [`docs/requirements/README.md`](docs/requirements/README.md)
 - Glossário do domínio: [`docs/glossary.md`](docs/glossary.md)
 - Especificação de UX/UI: [`docs/design/especificacao-de-ux.md`](docs/design/especificacao-de-ux.md)
+- Protótipo navegável: <https://caiodeambrosio.github.io/finanx/design/prototipo/>, com o código em [`docs/design/prototipo/`](docs/design/prototipo/README.md)
 - Decisões de arquitetura: `docs/adr/` (a partir da fase 4)
 
 ## Contribuição
